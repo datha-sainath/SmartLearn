@@ -1,4 +1,5 @@
-import { Fragment, useState } from 'react'
+import { useState } from 'react'
+import { CodeSample } from './CodeSample'
 import {
   ArrowLeft,
   ArrowRight,
@@ -20,7 +21,7 @@ import {
 import { lessonUrl, moduleUrl, useSaved } from '../state'
 import { lessons } from '../data/catalog'
 
-const sections = [
+const standardSections = [
   ['learn', 'Learn the idea'],
   ['code', 'Code example'],
   ['interview', 'Interview prep'],
@@ -41,45 +42,23 @@ function Learn({ data }) {
       <h2>Why do we need it?</h2>
       <p>{data.why}</p>
       <h2>How does it work?</h2>
-      <p>{data.how}</p>
+      {data.how && <p>{data.how}</p>}
       <ol className="diagram" aria-label={data.diagramTitle}>
         {data.diagram.map(({ title, text }, i) => {
-          const Icon = icons[i]
+          const Icon = icons[i % icons.length]
           return (
             <li key={title}>
               <Icon size={22} />
               <h3>{title}</h3>
               <p>{text}</p>
-              {i < 2 && <ArrowRight className="diagram-arrow" size={16} />}
+              {i < data.diagram.length - 1 && <ArrowRight className="diagram-arrow" size={16} />}
             </li>
           )
         })}
       </ol>
-      <p>{data.memory}</p>
+      {data.memory && <p>{data.memory}</p>}
     </>
   )
-}
-
-function Highlight({ line }) {
-  const parts = line.split(/(\b(?:int|void|main|println|IO|\d+)\b)/g)
-  return parts.map((part, i) => {
-    const type = ['int', 'void'].includes(part)
-      ? 'keyword'
-      : ['main', 'println'].includes(part)
-        ? 'method'
-        : /^\d+$/.test(part)
-          ? 'number'
-          : part === 'IO'
-            ? 'class'
-            : ''
-    return type ? (
-      <span className={'token-' + type} key={i}>
-        {part}
-      </span>
-    ) : (
-      <Fragment key={i}>{part}</Fragment>
-    )
-  })
 }
 
 function Code({ data }) {
@@ -95,7 +74,7 @@ function Code({ data }) {
   return (
     <>
       <h2>{data.codeTitle}</h2>
-      <p>{data.codeIntro}</p>
+      {data.codeIntro && <p>{data.codeIntro}</p>}
       <div className="code-panel">
         <div className="code-head">
           <span>
@@ -107,16 +86,7 @@ function Code({ data }) {
             {copy}
           </button>
         </div>
-        <pre tabIndex={0}>
-          <code>
-            {data.code.map((line, i) => (
-              <Fragment key={i}>
-                <Highlight line={line} />
-                {i < data.code.length - 1 ? '\n' : ''}
-              </Fragment>
-            ))}
-          </code>
-        </pre>
+        <CodeSample filename={data.filename} lines={data.code}/>
         <div className="output">
           <span>
             <Terminal size={14} />
@@ -128,7 +98,7 @@ function Code({ data }) {
       <h2>Read it line by line</h2>
       <ol className="line-notes">
         {data.explanation.map((text, i) => (
-          <li key={text}>
+          <li key={i}>
             <code>{data.code[i].trim()}</code>
             <p>{text}</p>
           </li>
@@ -136,16 +106,16 @@ function Code({ data }) {
       </ol>
       <h2>Run it yourself</h2>
       <p>{data.run}</p>
-      <a
+      {data.kitUrl && <a
         className="text-link"
         href={data.kitUrl}
         target="_blank"
         rel="noreferrer"
       >
         Find the Java 25 JDK <ExternalLink size={14} />
-      </a>
-      <h2>Older Java in interviews</h2>
-      <p>{data.legacy}</p>
+      </a>}
+      {data.legacy && <><h2>Older versions in interviews</h2><p>{data.legacy}</p></>}
+      <h2>Read more</h2>
       <a
         className="text-link"
         href={data.source[1]}
@@ -285,10 +255,10 @@ function Practice({ task, id }) {
   return (
     <>
       <h2>{task.title}</h2>
-      <div className="example">
+      {task.intro && <div className="example">
         <Flag size={20} />
         <p>{task.intro}</p>
-      </div>
+      </div>}
       <ol className="practice-steps">
         {task.steps.map((t) => (
           <li key={t}>{t}</li>
@@ -317,11 +287,13 @@ function Practice({ task, id }) {
 }
 
 export function Lesson({ info, data, module, step, done, toggleDone }) {
+  const sections = data.guide ? [standardSections[0], ['guide','Project guide'], ...standardSections.slice(1)] : standardSections
   const index = sections.findIndex(([id]) => id === step)
   const current = index < 0 ? 0 : index
   const complete = done.includes(info.id)
   const views = [
     <Learn data={data} />,
+    ...(data.guide ? [<ProjectGuide guide={data.guide}/>] : []),
     <Code data={data} />,
     <Interview data={data} />,
     <Quiz questions={data.quiz} id={info.id} />,
@@ -398,4 +370,17 @@ export function Lesson({ info, data, module, step, done, toggleDone }) {
       </nav>
     </>
   )
+}
+
+function ProjectGuide({guide}) {
+  return <>
+    <h2>{guide.title}</h2><p>{guide.result}</p>
+    <a className="btn primary guide-download" href={guide.download} download>Download project files</a>
+    <h3>Before you begin</h3><p>{guide.tools}</p>
+    {guide.steps.map(({title,text,command,check},i) => <section className="guide-step" key={title}>
+      <h3>{i+1}. {title}</h3><p>{text}</p>
+      {command && <div className="code-panel"><CodeSample filename="commands.sh" lines={command.split('\n')}/></div>}
+      <p><strong>Check your work. </strong>{check}</p>
+    </section>)}
+  </>
 }

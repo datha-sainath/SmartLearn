@@ -156,7 +156,7 @@ export function Roadmap({ done, standalone = false }) {
                 {m.lessons.length > 0 ? (
                   <>
                     <BookOpen size={14} />
-                    {m.lessons.length} lesson
+                    {m.lessons.length} {m.lessons.length === 1 ? 'lesson' : 'lessons'}
                   </>
                 ) : (
                   <>

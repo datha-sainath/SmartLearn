@@ -45,6 +45,7 @@ export default function ModulePage({
   if (info)
     return (
       <Lesson
+        key={info.id}
         info={{ ...info, moduleId: module.id }}
         data={content.lessons[info.id]}
         step={step}
@@ -84,7 +85,7 @@ export default function ModulePage({
               <span>
                 <strong>{item.title}</strong>
                 <small>
-                  {done.includes(item.id) ? 'Completed' : 'Beginner'} ·{' '}
+                  {done.includes(item.id) ? 'Completed' : 'Lesson'} ·{' '}
                   {item.minutes} min
                 </small>
               </span>

@@ -1,0 +1,946 @@
+[
+  {
+    "id": "computer-basics-hardware",
+    "title": "Hardware, software, and the operating system",
+    "example": "In the school kitchen, a cook follows a recipe and a manager shares the ovens. Which parts can you touch? Which parts give instructions?",
+    "what": "Hardware means physical parts, such as the processor and keyboard. Software means programs. The operating system, or OS, is software that manages hardware and gives other programs services.",
+    "why": "Two apps may both want to print. If each one controlled the printer alone, their pages could mix. The OS can share devices and keep each program's work apart.",
+    "flow": [
+      [
+        "App asks",
+        "A drawing app asks to save a picture."
+      ],
+      [
+        "OS arranges",
+        "The OS checks the folder and asks the storage device to write."
+      ],
+      [
+        "Device works",
+        "The drive stores bits. The app receives success or an error."
+      ]
+    ],
+    "filename": "Machine.java",
+    "lines": [
+      [
+        "void main() {",
+        "Start this small Java program."
+      ],
+      [
+        "    var system = System.getProperty(\"os.name\");",
+        "Ask Java for the operating system name. The word var lets Java work out the type of the value."
+      ],
+      [
+        "    IO.println(!system.isEmpty());",
+        "isEmpty asks if the name has zero letters. The exclamation mark reverses the answer, so a name prints true."
+      ],
+      [
+        "}",
+        "End the program."
+      ]
+    ],
+    "output": "true",
+    "run": "With JDK 25 installed, save Machine.java and run java Machine.java in that folder. On a normal desktop the OS name has at least one letter.",
+    "mistakes": [
+      [
+        "Calling the screen the whole computer",
+        "The screen shows pictures. A processor follows instructions, and memory holds work in progress."
+      ],
+      [
+        "Confusing Java with an OS",
+        "Java runs with help from the OS. Your Java program can ask for services on different systems."
+      ]
+    ],
+    "interview": [
+      [
+        "Is a keyboard hardware or software?",
+        "Hardware. Its keys and electrical parts send signals when you type."
+      ],
+      [
+        "Why ask Java for the OS name?",
+        "Java can ask the running system for information. This avoids guessing which computer the program runs on."
+      ],
+      [
+        "A program can read a file on one computer but gets a permission error on another. What would you check?",
+        "Check the path, the account running the program, and that account's file permissions. The same Java instructions can receive different answers from different systems."
+      ]
+    ],
+    "quiz": [
+      [
+        "Which item is software?",
+        "A drawing app",
+        "A keyboard",
+        "An SSD",
+        "The app is a program. The other two are physical parts."
+      ],
+      [
+        "Who usually manages access to a drive?",
+        "The OS",
+        "A text document",
+        "A screen cable",
+        "Programs ask the operating system for file operations."
+      ],
+      [
+        "Which part carries out instructions?",
+        "Processor",
+        "Mouse pad",
+        "Printer paper",
+        "The processor performs the steps of a running program."
+      ],
+      [
+        "What does isEmpty ask about a name?",
+        "Whether it has no characters",
+        "Whether the computer is off",
+        "Whether a file exists",
+        "An empty text value has length zero."
+      ],
+      [
+        "What would !true give?",
+        "false",
+        "true",
+        "A device name",
+        "The exclamation mark changes a true answer to false."
+      ]
+    ],
+    "practice": [
+      "Find your computer's system name",
+      [
+        "Change the print line to IO.println(system).",
+        "Run it once. Write the name next to two pieces of hardware you use.",
+        "Name one job the operating system does for this program."
+      ],
+      "The printed name depends on the device, such as Windows or Linux. The keyboard and drive are hardware. Starting the program and reading its file both use OS services."
+    ],
+    "source": [
+      "Java System properties",
+      "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/System.html"
+    ]
+  },
+  {
+    "id": "computer-basics-binary",
+    "title": "Bits, bytes, and binary numbers",
+    "example": "A teacher lays out three cards marked 4, 2, and 1. Turn over the 4 and 1 cards. Their total is 5.",
+    "what": "A bit is a value with two choices, written 0 or 1. Binary is a way to write numbers using those two digits. A byte is eight bits. A group of bits can also represent text or a picture if both sides use the same rules.",
+    "why": "Switches in a computer can represent two states. By grouping bits, a computer can store many different values. We need agreed rules to know what those bits mean.",
+    "flow": [
+      [
+        "Choose places",
+        "Moving left, each place is worth twice as much. Three places are worth 4, 2, and 1."
+      ],
+      [
+        "Set bits",
+        "Use 1 to include a place and 0 to skip it. Five uses 4 and 1."
+      ],
+      [
+        "Read the result",
+        "101 in binary means 1×4 + 0×2 + 1×1, which is 5."
+      ]
+    ],
+    "filename": "Bits.java",
+    "lines": [
+      [
+        "void main() {",
+        "Begin the steps."
+      ],
+      [
+        "    int count = 5;",
+        "Keep the whole number five under the name count."
+      ],
+      [
+        "    IO.println(Integer.toBinaryString(count));",
+        "Ask the Integer helper to turn five into text written in binary, then print that text."
+      ],
+      [
+        "}",
+        "End the steps."
+      ]
+    ],
+    "output": "101",
+    "run": "Save the example as Bits.java. With JDK 25, run java Bits.java.",
+    "mistakes": [
+      [
+        "Reading 101 as one hundred and one",
+        "First check the number system. The same digits can mean different amounts."
+      ],
+      [
+        "Confusing a bit with a byte",
+        "One byte has eight bits. Four bytes hold 32 bits."
+      ]
+    ],
+    "interview": [
+      [
+        "How many values can one bit hold?",
+        "Two possible values, 0 or 1."
+      ],
+      [
+        "Why does 110 in binary mean six?",
+        "The 4 place and 2 place are on. The 1 place is off. Add 4 and 2."
+      ],
+      [
+        "Can the byte for a small number also stand for a letter?",
+        "Yes. Its meaning depends on the rule used to read it. For example, a text encoding tells a program how to turn bytes into characters."
+      ]
+    ],
+    "quiz": [
+      [
+        "How many bits make a byte?",
+        "8",
+        "2",
+        "10",
+        "Byte is the name for a group of eight bits."
+      ],
+      [
+        "What is binary 11 in ordinary counting?",
+        "3",
+        "11",
+        "2",
+        "Include a 2 and a 1."
+      ],
+      [
+        "Which card is off in 101?",
+        "2",
+        "4",
+        "1",
+        "The middle digit is zero."
+      ],
+      [
+        "What is 4 written in binary?",
+        "100",
+        "111",
+        "011",
+        "Only the 4 place is on."
+      ],
+      [
+        "How many different patterns fit in three bits?",
+        "8",
+        "3",
+        "6",
+        "Two choices in each of three places give 2 × 2 × 2 patterns."
+      ]
+    ],
+    "practice": [
+      "Make a binary score card",
+      [
+        "Predict the output for 6 and 7 with the three cards.",
+        "Run the example once for each number.",
+        "Find the first positive number that needs a fourth card."
+      ],
+      "Six prints 110. Seven prints 111. Eight prints 1000 because all three original cards together can reach only seven."
+    ],
+    "source": [
+      "Java Integer operations",
+      "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html"
+    ]
+  },
+  {
+    "id": "computer-basics-networks",
+    "title": "The internet, networks, and packets",
+    "example": "The school sends pages of a long notice in separate envelopes. Each envelope has a destination. The pages may arrive at different times.",
+    "what": "A network connects devices so they can exchange data. The internet joins many networks. A packet is a small unit of data with information for delivery. An IP address helps direct a packet to a destination. A router passes packets toward the next part of the route.",
+    "why": "A long message can share a connection with other messages when it travels in smaller units. Devices need ways to handle missing or out-of-order data.",
+    "flow": [
+      [
+        "Split",
+        "A sending device prepares the data for travel. Several packets may carry one message."
+      ],
+      [
+        "Forward",
+        "Routers use destination information to choose where to send each packet next."
+      ],
+      [
+        "Read in order",
+        "TCP, a set of rules for reliable delivery, arranges received bytes in order and requests or triggers recovery of missing data."
+      ]
+    ],
+    "filename": "Pages.java",
+    "lines": [
+      [
+        "void main() {",
+        "Start a small model of pages arriving out of order."
+      ],
+      [
+        "    String[] pages = new String[2];",
+        "Make two numbered places for pieces of text. Positions begin at zero."
+      ],
+      [
+        "    pages[1] = \"day\";",
+        "Put the second piece into its correct place even though it arrived first."
+      ],
+      [
+        "    pages[0] = \"Sports \";",
+        "Fill the missing first place. Keep the space after Sports."
+      ],
+      [
+        "    IO.println(pages[0] + pages[1]);",
+        "Join both pieces in their intended order and show the notice."
+      ],
+      [
+        "}",
+        "Finish the model."
+      ]
+    ],
+    "output": "Sports day",
+    "run": "Save Pages.java and run java Pages.java with JDK 25. This models ordering locally. A real TCP connection numbers bytes and handles much more than these two places.",
+    "mistakes": [
+      [
+        "Treating Wi-Fi as the whole internet",
+        "Wi-Fi is a way to reach a nearby network. That network needs a working route to reach a distant website."
+      ],
+      [
+        "Assuming every network message is reliable",
+        "IP packets can be lost. The chosen transport rules decide how an application deals with that."
+      ]
+    ],
+    "interview": [
+      [
+        "What does a router do?",
+        "It forwards packets toward their destination."
+      ],
+      [
+        "Why can two devices on the same Wi-Fi talk when the internet connection is down?",
+        "They can still use the local network if local communication is allowed. A distant server needs a route outside that network."
+      ],
+      [
+        "Why should a program reading a TCP stream avoid assuming one read equals one full message?",
+        "TCP supplies ordered bytes. One read may return part of a message or bytes from several messages. The program needs a length or a boundary rule to split messages."
+      ]
+    ],
+    "quiz": [
+      [
+        "Which word describes a connected set of devices?",
+        "Network",
+        "Byte",
+        "Method",
+        "A network lets devices exchange data."
+      ],
+      [
+        "What guides an IP packet toward a device?",
+        "A destination address",
+        "A page font",
+        "A Java class name",
+        "Routers forward packets using address information."
+      ],
+      [
+        "Which comes first in the example output?",
+        "Sports",
+        "day",
+        "null",
+        "The print line explicitly reads position zero first."
+      ],
+      [
+        "If one piece is missing, what does this local example need before printing?",
+        "A check that both pieces exist",
+        "A bigger monitor",
+        "A different font",
+        "A missing array entry would be null and would give the wrong notice."
+      ],
+      [
+        "What does TCP give a successful connection?",
+        "Ordered bytes",
+        "One Java object per read",
+        "A guaranteed reply within one second",
+        "Ordered delivery does not set application message sizes or a deadline."
+      ]
+    ],
+    "practice": [
+      "Rebuild a three-piece notice",
+      [
+        "Make space for three pieces. Store 'at noon', 'Meet ', and 'us ' in positions 2, 0, and 1.",
+        "Print them in position order.",
+        "Explain why time of arrival and reading order differ."
+      ],
+      "The output is Meet us at noon. The position labels carry the intended order even when the assignments happen in a different order."
+    ],
+    "source": [
+      "MDN guide to the internet",
+      "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/How_does_the_Internet_work"
+    ]
+  },
+  {
+    "id": "computer-basics-urls",
+    "title": "URLs and web addresses",
+    "example": "A school letter names the delivery service, the school, and a classroom. A web address gives a browser several pieces of information too.",
+    "what": "A URL is an address for a resource, such as a page. A browser is the app that displays web pages. The scheme says how to access the resource. The host names the server. The path names a location on that server. A query can carry extra values.",
+    "why": "The shop page and the help page can live on one server. A path helps the server choose the page. A query can ask the page to show a particular search.",
+    "flow": [
+      [
+        "Read the scheme",
+        "In https://example.org/books?q=java the scheme is https. It uses an encrypted connection."
+      ],
+      [
+        "Find the host",
+        "example.org is the host. The browser needs to reach that host."
+      ],
+      [
+        "Use path and query",
+        "/books is the path and q=java is the query. The server chooses how to interpret them."
+      ]
+    ],
+    "filename": "Address.java",
+    "lines": [
+      [
+        "void main() {",
+        "Begin the example."
+      ],
+      [
+        "    var address = java.net.URI.create(\"https://example.org/books?q=java\");",
+        "Parse the text into address parts with Java's URI helper. Parsing alone sends no request."
+      ],
+      [
+        "    IO.println(address.getHost());",
+        "Show the host name."
+      ],
+      [
+        "    IO.println(address.getPath());",
+        "Show the path starting with a slash."
+      ],
+      [
+        "    IO.println(address.getQuery());",
+        "Show the text after the question mark."
+      ],
+      [
+        "}",
+        "End the example."
+      ]
+    ],
+    "output": "example.org\n/books\nq=java",
+    "run": "Save Address.java and run java Address.java with JDK 25. The example works offline.",
+    "mistakes": [
+      [
+        "Putting the whole URL in the host field",
+        "The host is only the host portion, such as example.org."
+      ],
+      [
+        "Treating a URL as proof a page exists",
+        "Parsing checks the shape of the address. A server may still return a missing-page reply."
+      ]
+    ],
+    "interview": [
+      [
+        "What part names the server in the example?",
+        "The host example.org."
+      ],
+      [
+        "Why is the query separate from the path?",
+        "They have different jobs. A path can select a collection such as books, and a query can ask the server to filter it."
+      ],
+      [
+        "Can a server read #chapter directly from the incoming HTTP request URL?",
+        "The fragment, the part after #, is kept by the browser. The browser can use it to jump to a page section. A script could separately send that value if needed."
+      ]
+    ],
+    "quiz": [
+      [
+        "Which part is the scheme?",
+        "https",
+        "/books",
+        "q=java",
+        "The scheme comes before the colon."
+      ],
+      [
+        "Which character starts the query?",
+        "?",
+        "#",
+        "@",
+        "A question mark separates the query from the path."
+      ],
+      [
+        "What does getPath print here?",
+        "/books",
+        "example.org",
+        "https",
+        "It selects the portion following the host and before the query."
+      ],
+      [
+        "Does parsing the example contact the host?",
+        "No network request is made",
+        "It always downloads the page",
+        "It opens a browser tab",
+        "URI.create splits and checks the address text."
+      ],
+      [
+        "Where does a page section such as #notes belong?",
+        "Fragment",
+        "Host",
+        "Scheme",
+        "A fragment identifies a point within the resource."
+      ]
+    ],
+    "practice": [
+      "Take apart a search address",
+      [
+        "Use https://example.org/library/search?title=rain#results.",
+        "Predict the three printed lines and run the example.",
+        "Print getFragment() on a fourth line."
+      ],
+      "The four lines are example.org, /library/search, title=rain, and results."
+    ],
+    "source": [
+      "MDN on URLs",
+      "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL"
+    ]
+  },
+  {
+    "id": "computer-basics-dns",
+    "title": "DNS and domain names",
+    "example": "The school office looks up a teacher by name in its phone book. The office needs a number to place the call.",
+    "what": "DNS means Domain Name System. It lets a device ask for records about a name. Some records give IP addresses that a device can use to reach a service.",
+    "why": "Web addresses can keep a readable name while the computer serving the site moves. Many devices also keep answers for a short time to avoid repeating a lookup.",
+    "flow": [
+      [
+        "Ask",
+        "Your device asks a resolver, a service that finds DNS answers, for the address of example.org."
+      ],
+      [
+        "Look up",
+        "The resolver can use a saved answer or ask other DNS servers which server knows the name."
+      ],
+      [
+        "Return",
+        "The device receives one or more addresses. Making a web request is a separate next step."
+      ]
+    ],
+    "filename": "Names.java",
+    "lines": [
+      [
+        "void main() throws Exception {",
+        "Start the example. The words throws Exception let Java report a failed lookup."
+      ],
+      [
+        "    var addresses = java.net.InetAddress.getAllByName(\"example.org\");",
+        "Ask the system to resolve the name and return its known addresses."
+      ],
+      [
+        "    IO.println(addresses.length > 0);",
+        "Check whether the list contains at least one address."
+      ],
+      [
+        "}",
+        "End the program."
+      ]
+    ],
+    "output": "true",
+    "run": "With JDK 25 installed, save the example as Names.java. In that folder run java Names.java. Use a working network and DNS resolver for this lookup. A failed lookup reports an error instead.",
+    "mistakes": [
+      [
+        "Memorizing one answer",
+        "There may be several addresses. The answer can change between runs."
+      ],
+      [
+        "Thinking a good lookup proves the website works",
+        "The name can resolve even when the web service is stopped."
+      ]
+    ],
+    "interview": [
+      [
+        "What question does an address record help answer?",
+        "Which address belongs to this name? Different DNS record types can answer other questions."
+      ],
+      [
+        "Why might two people get different working addresses?",
+        "A service may have several servers. Their resolvers can also have different saved answers."
+      ],
+      [
+        "A site moved to a new address. Some users still reach the old address. What would you check first?",
+        "Check the current authoritative record, which is the record from the source for that name, and the lifetime of saved answers. A resolver may still be allowed to reuse an earlier answer."
+      ]
+    ],
+    "quiz": [
+      [
+        "Which is a domain name?",
+        "example.org",
+        "192.0.2.1",
+        "/books",
+        "A domain name uses labels separated by dots."
+      ],
+      [
+        "Which service finds DNS answers for a client?",
+        "A resolver",
+        "A code editor",
+        "An image viewer",
+        "A resolver handles lookup requests."
+      ],
+      [
+        "Can one name have several addresses?",
+        "Yes",
+        "Only if the path is empty",
+        "Only for a file",
+        "DNS can return several address records."
+      ],
+      [
+        "What is a cached answer?",
+        "An answer saved for reuse",
+        "A new cable",
+        "A printed page",
+        "Caching reduces repeated lookups."
+      ],
+      [
+        "If the site refuses a connection after DNS succeeds, what do you know?",
+        "The name lookup worked",
+        "The page loaded",
+        "The database was erased",
+        "Connecting to the web service comes after the lookup."
+      ]
+    ],
+    "practice": [
+      "Compare a name with its addresses",
+      [
+        "Add a loop after the lookup: for (var a : addresses) IO.println(a.getHostAddress());",
+        "Run it twice and record one address if available.",
+        "Explain why an address might change without changing the URL."
+      ],
+      "The first line is true after a successful lookup. Later lines are addresses from your system. The domain owner can update the records while keeping the same name."
+    ],
+    "source": [
+      "Java InetAddress lookups",
+      "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/net/InetAddress.html"
+    ]
+  },
+  {
+    "id": "computer-basics-http",
+    "title": "Browsers, servers, and HTTP",
+    "example": "At a school lunch counter you ask for the menu. The worker hands it back. The request and the reply have different jobs.",
+    "what": "A client is a program asking for something. A server is a program that answers. HTTP is the set of rules they use for web requests and replies. HTTPS uses an encrypted connection to protect the messages in transit.",
+    "why": "A browser and a server can be written in different languages. Agreed rules let both sides understand the request, the reply, and whether it succeeded.",
+    "flow": [
+      [
+        "Request",
+        "The browser sends a method such as GET, which asks to read a resource, and a path such as /menu.txt."
+      ],
+      [
+        "Handle",
+        "The server finds that file or runs code that can build a reply."
+      ],
+      [
+        "Respond",
+        "The server sends a status code, some details called headers, and often a body such as the menu text."
+      ]
+    ],
+    "filename": "check-menu.sh",
+    "lines": [
+      [
+        "curl -s http://127.0.0.1:8000/menu.txt",
+        "Ask the local server for the menu. The -s option hides the progress display."
+      ]
+    ],
+    "output": "Rice and beans",
+    "run": "Create a folder and put one plain text file named menu.txt in it. Its only line should be Rice and beans. In that folder run python -m http.server 8000 --bind 127.0.0.1 using Python 3. Leave that terminal open. Run the example in a second terminal. In Windows PowerShell, use curl.exe. You can also enter the address in your browser. Press Ctrl+C in the server terminal when finished.",
+    "mistakes": [
+      [
+        "Confusing 404 and no connection",
+        "A 404 is a reply saying the requested resource was not found. With no connection, the server cannot send that reply."
+      ],
+      [
+        "Expecting 127.0.0.1 to show your friend's files",
+        "This address points back to the device making the request."
+      ]
+    ],
+    "interview": [
+      [
+        "Which program is the client here?",
+        "curl, or your browser if you visit the address there. Python is running the server."
+      ],
+      [
+        "Why does a wrong path still produce an HTTP response?",
+        "The server was reached. It can report that it could not find the resource using status 404."
+      ],
+      [
+        "The browser shows an old menu even though the file changed. How would you investigate?",
+        "Look at the response and its headers in the browser's Network panel. Reload with the browser cache disabled to compare the result, then check which server and file produced it."
+      ]
+    ],
+    "quiz": [
+      [
+        "What does GET usually ask for?",
+        "Read a resource",
+        "Reboot the device",
+        "Create a user session in every case",
+        "GET is the HTTP method for retrieving a representation."
+      ],
+      [
+        "Where is the menu text carried?",
+        "Response body",
+        "Port number",
+        "Host name",
+        "The body carries the requested content."
+      ],
+      [
+        "Which response usually means success for this file?",
+        "200",
+        "404",
+        "500",
+        "A 200 response means the request succeeded."
+      ],
+      [
+        "What is 8000 here?",
+        "A port number",
+        "A file size",
+        "A password",
+        "The port helps select the service on the device."
+      ],
+      [
+        "What changes if the server process stops?",
+        "A new request can fail to connect",
+        "All requests become 404",
+        "The path becomes a host",
+        "There is no service there to issue an HTTP response."
+      ]
+    ],
+    "practice": [
+      "Compare a good request and a missing file",
+      [
+        "While the local server runs, request menu.txt with curl -i to show headers.",
+        "Request absent.txt with the same command.",
+        "Write the two status codes and explain what the server knew in each case."
+      ],
+      "The existing file returns 200 and its text. The missing file returns 404. Both are replies from a reachable server."
+    ],
+    "source": [
+      "MDN overview of HTTP",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview"
+    ]
+  },
+  {
+    "id": "computer-basics-programs",
+    "title": "Algorithms and writing a program",
+    "example": "A recipe says to count the lunch boxes, put two rolls in each, then count the rolls. A different cook can follow those same steps.",
+    "what": "An algorithm is a clear set of steps to solve a problem. Programming means expressing steps in a language a computer can follow. Running a program means asking the computer to carry out the steps.",
+    "why": "Writing the steps first helps you check what should happen. You can test the same plan with new input before you start worrying about spelling Java words correctly.",
+    "flow": [
+      [
+        "Describe",
+        "State the input and the required output. Here the input is a number of boxes and the output is the number of rolls."
+      ],
+      [
+        "Plan",
+        "Multiply the box count by two. Check the plan with three boxes on paper."
+      ],
+      [
+        "Translate",
+        "Express the calculation in Java. Run it and compare its answer with the paper result."
+      ]
+    ],
+    "filename": "Lunch.java",
+    "lines": [
+      [
+        "void main() {",
+        "Start the program."
+      ],
+      [
+        "    int boxes = 3;",
+        "Name a whole-number value and give it the count three."
+      ],
+      [
+        "    int rolls = boxes * 2;",
+        "Multiply the count by the rolls needed per box. Save the result."
+      ],
+      [
+        "    IO.println(rolls);",
+        "Show the number of rolls."
+      ],
+      [
+        "}",
+        "End the program."
+      ]
+    ],
+    "output": "6",
+    "run": "With JDK 25 installed, save the example as Lunch.java. In that folder run java Lunch.java.",
+    "mistakes": [
+      [
+        "Giving an unclear step",
+        "'Get enough rolls' hides how many. State how many rolls go in each box."
+      ],
+      [
+        "Testing only the example",
+        "Try zero and one box as well. A correct answer for three can happen by accident."
+      ]
+    ],
+    "interview": [
+      [
+        "What is the difference between an algorithm and its code?",
+        "The algorithm is the plan. The code expresses the plan in a particular language."
+      ],
+      [
+        "Does changing boxes from 3 to 4 change the algorithm?",
+        "No. The data changes while the rule of two rolls per box stays the same."
+      ],
+      [
+        "What if the input is minus three boxes?",
+        "Ask what counts are allowed. If a box count must be zero or greater, check it before calculating and report invalid input. A negative answer would make no sense for this shop."
+      ]
+    ],
+    "quiz": [
+      [
+        "What is the input?",
+        "Box count",
+        "Total rolls",
+        "The printed screen",
+        "The count is given before the calculation."
+      ],
+      [
+        "What is the output when boxes is 1?",
+        "2",
+        "1",
+        "3",
+        "One box gets two rolls."
+      ],
+      [
+        "What sign performs multiplication in Java?",
+        "*",
+        "+",
+        "=",
+        "The star multiplies numeric values."
+      ],
+      [
+        "Which is a clear instruction?",
+        "Multiply boxes by two",
+        "Make enough",
+        "Count something",
+        "It says both what to do and which values to use."
+      ],
+      [
+        "Which test checks an empty order?",
+        "0 boxes",
+        "20 rolls",
+        "3 cooks",
+        "An empty order has no boxes."
+      ]
+    ],
+    "practice": [
+      "Write a water-bottle plan",
+      [
+        "Each team needs 3 bottles. Write the calculation in words.",
+        "Change the example to use 4 teams and 3 bottles per team.",
+        "Try zero teams and explain the result."
+      ],
+      "Multiply teams by bottles per team. Four teams need 12 bottles. With zero teams the total is 0."
+    ],
+    "source": [
+      "Java first steps",
+      "https://dev.java/learn/getting-started/"
+    ]
+  },
+  {
+    "id": "computer-basics-debugging",
+    "title": "Finding a mistake in a program",
+    "example": "The school shop charges 18 rupees for two pens priced at 9 each. Your program says 11. A program can run and still give the wrong bill.",
+    "what": "A bug is a mistake in a program. Debugging means finding its cause and checking the repair. A test compares what the program does with a result you expect.",
+    "why": "A wrong calculation can look reasonable. A small case with a known answer lets you find the first step that differs from your plan.",
+    "flow": [
+      [
+        "Predict",
+        "Work out the expected total on paper. Two groups of nine should make eighteen."
+      ],
+      [
+        "Trace",
+        "Follow the values used by each instruction. Adding 2 and 9 would make 11."
+      ],
+      [
+        "Check",
+        "Use multiplication. Run both the original case and another case to see whether the rule works."
+      ]
+    ],
+    "filename": "PenCheck.java",
+    "lines": [
+      [
+        "void main() {",
+        "Start a small check."
+      ],
+      [
+        "    int price = 9;",
+        "One pen costs nine rupees."
+      ],
+      [
+        "    int count = 2;",
+        "The order has two pens."
+      ],
+      [
+        "    int bill = price * count;",
+        "Work out the total using multiplication."
+      ],
+      [
+        "    IO.println(bill == 18);",
+        "The double equals sign asks whether both numbers match. Print the answer."
+      ],
+      [
+        "}",
+        "End the check."
+      ]
+    ],
+    "output": "true",
+    "run": "With JDK 25 installed, save the example as PenCheck.java. In that folder run java PenCheck.java. Try changing * to + temporarily and then restore it.",
+    "mistakes": [
+      [
+        "Changing several lines at once",
+        "Change one suspected cause and rerun the smallest failing case."
+      ],
+      [
+        "Stopping after a successful run",
+        "A successful run only means the program finished. Check its answer against the expected total."
+      ]
+    ],
+    "interview": [
+      [
+        "What does true tell us in this check?",
+        "The bill was 18 for this one input."
+      ],
+      [
+        "How does a typing error differ from a wrong formula?",
+        "A typing error may break the rules of the language and prevent the program from starting. A wrong but legal formula can run and give the wrong result."
+      ],
+      [
+        "Why keep a test after fixing the bill?",
+        "Later edits can bring the old mistake back. The saved test makes that case quick to check again."
+      ]
+    ],
+    "quiz": [
+      [
+        "What is a bug?",
+        "A mistake in a program",
+        "A keyboard key",
+        "Any printed number",
+        "A bug can affect a result or stop a program."
+      ],
+      [
+        "What does price + count produce here?",
+        "11",
+        "18",
+        "7",
+        "Nine plus two is eleven."
+      ],
+      [
+        "Which symbol compares the two int values?",
+        "==",
+        "=",
+        "*",
+        "Double equals compares the numbers."
+      ],
+      [
+        "Which test best checks another quantity?",
+        "Three pens should cost 27",
+        "Run two pens again without checking",
+        "Change the font",
+        "A new input can catch a program that always returns 18."
+      ],
+      [
+        "What is tracing?",
+        "Following values through the steps",
+        "Renaming the file",
+        "Printing the final result without reading it",
+        "Tracing helps locate where the calculation diverges."
+      ]
+    ],
+    "practice": [
+      "Catch a wrong discount",
+      [
+        "A bill of 30 rupees has a 5-rupee discount. Write the expected amount.",
+        "Write a check like the pen example. Try adding the discount and then subtracting it.",
+        "Repeat with a zero discount."
+      ],
+      "The expected bill is 25. Adding gives 35 and the check fails. Subtracting gives 25. A zero discount leaves 30 unchanged."
+    ],
+    "source": [
+      "Java programming basics",
+      "https://dev.java/learn/language-basics/"
+    ]
+  }
+]

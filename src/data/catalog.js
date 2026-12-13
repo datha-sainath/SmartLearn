@@ -1,5 +1,8 @@
 // Lightweight search and navigation data. Lesson bodies load on demand.
-export const modules = [
+import courseIndex from 'virtual:course-index'
+import { formatLesson } from './format-lesson'
+
+const roadmap = [
   {
     id: 'computer-basics',
     number: 1,
@@ -216,9 +219,20 @@ export const modules = [
 ]
 
 const loaders = import.meta.glob('./modules/*/index.js')
+const courses = import.meta.glob('./modules/*/course.json', { import: 'default' })
+export const modules = roadmap.map(module => ({
+  ...module,
+  lessons: [...module.lessons, ...(courseIndex[module.id] || [])]
+}))
 
-export function loadModule(id) {
-  return loaders[`./modules/${id}/index.js`]()
+export async function loadModule(id) {
+  const [module, course] = await Promise.all([
+    loaders[`./modules/${id}/index.js`](),
+    courses[`./modules/${id}/course.json`]?.() || [],
+  ])
+  return { outline: module.outline, lessons: {
+    ...module.lessons, ...Object.fromEntries(course.map(item => [item.id, formatLesson(item)]))
+  }}
 }
 
 export const lessons = modules.flatMap((module) =>

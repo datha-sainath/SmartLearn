@@ -1001,10 +1001,20 @@ samp {
   color: #c2b6cc;
 }
 .output samp {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   display: block;
   margin-top: 4px;
   color: #b0eac7;
 }
+.hljs-keyword,.hljs-selector-tag,.hljs-attr{color:#d9b0ff}
+.hljs-string,.hljs-literal,.hljs-number{color:#9fe3b7}
+.hljs-title,.hljs-built_in,.hljs-name{color:#a3ddea}
+.hljs-type,.hljs-attribute,.hljs-symbol{color:#e9c38c}
+.hljs-comment,.hljs-meta{color:#bcb5cb}
+.guide-download{margin:16px 0 24px}
+.guide-step{padding:18px 0;border-bottom:1px solid var(--line)}
+.guide-step p{margin:8px 0}
 .line-notes code {
   font-size: 0.875rem;
   color: var(--accent);
