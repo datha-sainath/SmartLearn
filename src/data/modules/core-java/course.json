@@ -1,0 +1,2567 @@
+[
+  {
+    "id": "core-java-syntax",
+    "title": "Java syntax and statements",
+    "example": "A cook reads “add salt” as one step. A recipe written without clear steps is hard to follow.",
+    "what": "Syntax means the rules for writing code. A statement is a step Java can carry out. Many statements end with a semicolon. Braces put related steps in a block.",
+    "why": "Java must be able to read your instructions before it runs them. A compiler is the tool that checks and translates the source code you wrote.",
+    "flow": [
+      [
+        "Read",
+        "Java reads the words and symbols in the file."
+      ],
+      [
+        "Check",
+        "The compiler checks the writing rules and the types of values."
+      ],
+      [
+        "Run",
+        "The two print steps run from top to bottom."
+      ]
+    ],
+    "filename": "Demo.java",
+    "lines": [
+      [
+        "void main() {",
+        "Java starts running the example inside this main method."
+      ],
+      [
+        "    IO.println(\"Wash\");",
+        "IO is a Java 25 input and output helper. println prints the text between the double quotes and ends the line."
+      ],
+      [
+        "    IO.println(\"Cook\");",
+        "The next statement prints Cook on its own line. The semicolon ends this statement."
+      ],
+      [
+        "}",
+        "End the main method."
+      ]
+    ],
+    "output": "Wash\nCook",
+    "run": "Save the example as Demo.java in a new folder. With the Java Development Kit (JDK) 25 installed, open a terminal in that folder and run java Demo.java.",
+    "mistakes": [
+      [
+        "Forgetting the final semicolon",
+        "Put a semicolon after each print call. A new line alone does not end it."
+      ],
+      [
+        "Changing println to Println",
+        "Java treats capital and small letters as different. Use the method name exactly as written."
+      ]
+    ],
+    "interview": [
+      [
+        "What is a statement?",
+        "One instruction in a Java program. Calling println here is a statement."
+      ],
+      [
+        "Does a blank line print a blank line?",
+        "No. A blank line outside a text value just separates code. Call IO.println() to print a blank line."
+      ],
+      [
+        "The first line looks fine but Java reports an error on the next one. Where do you look?",
+        "Check both lines. A missing quote or semicolon on the first line may stop Java from understanding the next line."
+      ]
+    ],
+    "quiz": [
+      [
+        "What encloses text such as Wash?",
+        "\"Double quotes\"",
+        "Braces",
+        "Parentheses only",
+        "Double quotes make a string, a text value."
+      ],
+      [
+        "Which symbol ends the print statement?",
+        "Semicolon",
+        "Colon",
+        "Comma",
+        "The call is an expression statement and needs a semicolon."
+      ],
+      [
+        "Which line appears first?",
+        "Wash",
+        "Cook",
+        "Both on one line",
+        "The first call runs first and println ends its line."
+      ],
+      [
+        "What groups the body of main?",
+        "Braces",
+        "Square brackets",
+        "Quotation marks",
+        "The opening and closing braces enclose the steps."
+      ],
+      [
+        "Which change breaks this program?",
+        "Change println to Println",
+        "Add an empty line between calls",
+        "Indent with extra spaces",
+        "The capital P refers to a different name."
+      ]
+    ],
+    "practice": [
+      "Write a three-step recipe",
+      [
+        "Add a third print call for Serve. Run the file and read the three lines in order.",
+        "Move Serve above Cook and run it again. Compare the two outputs."
+      ],
+      "The first run prints Wash, Cook, Serve on separate lines. The second prints Wash, Serve, Cook."
+    ],
+    "source": [
+      "Java Language Specification, chapter 14",
+      "https://docs.oracle.com/javase/specs/jls/se25/html/jls-14.html"
+    ]
+  },
+  {
+    "id": "core-java-variables",
+    "title": "Variables and assignment",
+    "example": "A shopkeeper writes the number of pens in a box on a label. When another pen arrives, she updates the number.",
+    "what": "A variable is a named place for a value. A declaration introduces its name and type. An assignment puts a value there. The equals sign assigns the value on its right to the name on its left.",
+    "why": "A name such as pens lets many steps use one current count. You can calculate a new count from the old one.",
+    "flow": [
+      [
+        "Declare",
+        "Create a whole-number variable and put 4 in it."
+      ],
+      [
+        "Update",
+        "Read the old count, add 1, and assign the result."
+      ],
+      [
+        "Display",
+        "Read the current count for the printed line."
+      ]
+    ],
+    "filename": "Demo.java",
+    "lines": [
+      [
+        "void main() {",
+        "Java starts running the example inside this main method."
+      ],
+      [
+        "    int pens = 4;",
+        "int is a type for whole numbers in a fixed range. The new variable pens starts at 4."
+      ],
+      [
+        "    pens = pens + 1;",
+        "Work out 4 plus 1 first. Replace the old value with the result."
+      ],
+      [
+        "    IO.println(pens);",
+        "Print the number held by pens. There are no quotes because this is the name of a variable."
+      ],
+      [
+        "}",
+        "End the main method."
+      ]
+    ],
+    "output": "5",
+    "run": "Save the example as Demo.java in a new folder. With the Java Development Kit (JDK) 25 installed, open a terminal in that folder and run java Demo.java.",
+    "mistakes": [
+      [
+        "Writing \"pens\" when you need the count",
+        "The quoted word is text. Use pens by itself to read the stored number."
+      ],
+      [
+        "Reading a local variable before giving it a value",
+        "Set a value before the first read. Java checks this when it compiles the method."
+      ]
+    ],
+    "interview": [
+      [
+        "What is the value after the assignment?",
+        "It is 5. Java reads the old 4 before replacing it."
+      ],
+      [
+        "Does changing pens change an earlier copy?",
+        "If int old = pens ran first, old keeps its own copied number."
+      ],
+      [
+        "How would you keep the opening count unchanged for a report?",
+        "Store it separately, for example final int opening = pens. final prevents assigning a new number to opening."
+      ]
+    ],
+    "quiz": [
+      [
+        "Which word names the variable?",
+        "pens",
+        "int",
+        "println",
+        "The name is the part after the type."
+      ],
+      [
+        "What does the right side of pens = pens + 1 read?",
+        "The old count",
+        "The new count before it exists",
+        "The variable name as text",
+        "The right side is evaluated first."
+      ],
+      [
+        "If pens starts at 9, what prints?",
+        "10",
+        "9",
+        "91",
+        "With two int values, plus does arithmetic."
+      ],
+      [
+        "Which prints the letters p-e-n-s?",
+        "IO.println(\"pens\");",
+        "IO.println(pens);",
+        "pens = 4;",
+        "Quotes make text."
+      ],
+      [
+        "Can an unassigned local int be printed?",
+        "No, the compiler rejects the read",
+        "Yes, it always prints zero",
+        "Yes, it always prints null",
+        "Local variables need a value on every path leading to the read."
+      ]
+    ],
+    "practice": [
+      "Count the notebooks after a sale",
+      [
+        "Start with 12 notebooks. Assign a new value after selling 3. Print the count.",
+        "Save the opening count in a separate int before the sale. Print both counts."
+      ],
+      "The opening count is 12 and the current count is 9. Updating one int does not update a copied int."
+    ],
+    "source": [
+      "Java Language Specification, chapter 14",
+      "https://docs.oracle.com/javase/specs/jls/se25/html/jls-14.html"
+    ]
+  },
+  {
+    "id": "core-java-types",
+    "title": "Primitive types and conversions",
+    "example": "A school form has one box for an age and another for a yes-or-no answer. The two boxes accept different kinds of answers.",
+    "what": "A type states which values a variable can hold and which operations make sense. Java has eight primitive, or basic, types. byte, short, int and long hold whole numbers. float and double hold approximate decimal numbers. char holds one UTF-16 code unit used for text. boolean holds true or false.",
+    "why": "Use a suitable type so Java can spot mistakes. A seat count needs whole numbers. An average can have a part after the decimal point.",
+    "flow": [
+      [
+        "Choose",
+        "Use int for the count and double for the average."
+      ],
+      [
+        "Convert",
+        "The decimal value 2.0 makes the division use double arithmetic."
+      ],
+      [
+        "Compare",
+        "A comparison produces a boolean answer."
+      ]
+    ],
+    "filename": "Demo.java",
+    "lines": [
+      [
+        "void main() {",
+        "Java starts running the example inside this main method."
+      ],
+      [
+        "    int total = 7;",
+        "Store the total score as a whole number."
+      ],
+      [
+        "    double average = total / 2.0;",
+        "Java converts 7 to double for this division. Seven divided by two is 3.5."
+      ],
+      [
+        "    boolean passed = average >= 3.0;",
+        "The comparison asks if the average is at least 3.0 and stores true."
+      ],
+      [
+        "    IO.println(average);",
+        "Show the decimal result."
+      ],
+      [
+        "    IO.println(passed);",
+        "Show the yes-or-no result."
+      ],
+      [
+        "}",
+        "End the main method."
+      ]
+    ],
+    "output": "3.5\ntrue",
+    "run": "Save the example as Demo.java in a new folder. With the Java Development Kit (JDK) 25 installed, open a terminal in that folder and run java Demo.java.",
+    "mistakes": [
+      [
+        "Dividing whole numbers before storing in double",
+        "Use 2.0 as the divisor. With 7 / 2, the division already gives 3 before assignment."
+      ],
+      [
+        "Using a double for exact shop money",
+        "For simple prices, use whole smallest units such as paise. For decimal money calculations, consider BigDecimal with an explicit rounding rule."
+      ]
+    ],
+    "interview": [
+      [
+        "Which primitive type holds true or false?",
+        "boolean holds exactly those two values."
+      ],
+      [
+        "What is (int) 3.9?",
+        "It is 3. For this in-range value, this explicit conversion drops the fraction toward zero."
+      ],
+      [
+        "Why can a large count become negative after adding one?",
+        "An int has a fixed range. Adding one to its largest value wraps to its smallest. Use a wider type or Math.addExact to detect an overflow."
+      ]
+    ],
+    "quiz": [
+      [
+        "Which stores an approximate decimal?",
+        "double",
+        "boolean",
+        "int",
+        "double can hold a fractional part."
+      ],
+      [
+        "What does 7 / 2 give with int operands?",
+        "3",
+        "3.5",
+        "4",
+        "Integer division drops the fraction toward zero."
+      ],
+      [
+        "What is 7 / 2.0?",
+        "3.5",
+        "3",
+        "An error",
+        "The decimal operand makes this double division."
+      ],
+      [
+        "What kind of value does >= produce?",
+        "boolean",
+        "long",
+        "char",
+        "A comparison answers true or false."
+      ],
+      [
+        "Which type has a wider whole-number range than int?",
+        "long",
+        "short",
+        "byte",
+        "long uses 64 bits while int uses 32."
+      ]
+    ],
+    "practice": [
+      "Find an average score",
+      [
+        "Use 19 points across 4 games. Print the average using 4.0 as the divisor.",
+        "Change 4.0 to 4. Explain the change before checking the output."
+      ],
+      "The first double is 4.75. With integer division the calculation gives 4, stored as 4.0."
+    ],
+    "source": [
+      "Java Language Specification, chapter 14",
+      "https://docs.oracle.com/javase/specs/jls/se25/html/jls-14.html"
+    ]
+  },
+  {
+    "id": "core-java-operators",
+    "title": "Arithmetic and comparison operators",
+    "example": "A baker packs buns in bags of four. She needs both the number of full bags and the number of spare buns.",
+    "what": "An operator is a symbol for an action on values. The slash divides. The percent sign finds the remainder left by division. A comparison such as == checks whether two numbers are equal.",
+    "why": "Different questions need different operations. Knowing both the full bags and the leftovers lets the baker check whether she needs one more bag.",
+    "flow": [
+      [
+        "Divide",
+        "Divide the count by the bag size to get full bags."
+      ],
+      [
+        "Find leftovers",
+        "Take the remainder with the same bag size."
+      ],
+      [
+        "Compare",
+        "Test if the number left is zero."
+      ]
+    ],
+    "filename": "Demo.java",
+    "lines": [
+      [
+        "void main() {",
+        "Java starts running the example inside this main method."
+      ],
+      [
+        "    int buns = 14;",
+        "Start with fourteen buns."
+      ],
+      [
+        "    int bags = buns / 4;",
+        "Whole-number division counts complete groups of four."
+      ],
+      [
+        "    int spare = buns % 4;",
+        "Four times three is twelve, so two remain."
+      ],
+      [
+        "    IO.println(bags + \" bags, \" + spare + \" spare\");",
+        "When plus meets text, it joins the parts into one message."
+      ],
+      [
+        "    IO.println(spare == 0);",
+        "Two equals signs compare numbers. Two is not equal to zero."
+      ],
+      [
+        "}",
+        "End the main method."
+      ]
+    ],
+    "output": "3 bags, 2 spare\nfalse",
+    "run": "Save the example as Demo.java in a new folder. With the Java Development Kit (JDK) 25 installed, open a terminal in that folder and run java Demo.java.",
+    "mistakes": [
+      [
+        "Using = to test two numbers",
+        "Use == for an equality test. One equals sign assigns a value."
+      ],
+      [
+        "Reading 2 + 3 * 4 from left to right",
+        "Multiplication happens before addition. Use parentheses when you want the addition first."
+      ]
+    ],
+    "interview": [
+      [
+        "What is 14 % 4?",
+        "It is 2, the leftover after three groups of four."
+      ],
+      [
+        "How can you test if an integer is even?",
+        "Check value % 2 == 0. Even numbers divide by two with zero remainder."
+      ],
+      [
+        "A packing machine sometimes gets a bag size of zero. What should it do?",
+        "Reject that input before integer division or remainder. Both operations throw ArithmeticException for an integer divisor of zero."
+      ]
+    ],
+    "quiz": [
+      [
+        "How many full bags hold 14 buns in groups of 4?",
+        "3",
+        "4",
+        "2",
+        "Three full bags use twelve buns."
+      ],
+      [
+        "Which operator gives the number left?",
+        "%",
+        "/",
+        "==",
+        "The remainder is what is left after division."
+      ],
+      [
+        "What is 2 + 3 * 4?",
+        "14",
+        "20",
+        "24",
+        "Multiply three by four before adding two."
+      ],
+      [
+        "What is (2 + 3) * 4?",
+        "20",
+        "14",
+        "9",
+        "Parentheses make the addition happen first."
+      ],
+      [
+        "What does spare == 0 return here?",
+        "false",
+        "0",
+        "true",
+        "Two buns remain."
+      ]
+    ],
+    "practice": [
+      "Pack oranges",
+      [
+        "Use 23 oranges and 5 oranges per bag. Print full bags and spare oranges.",
+        "Try 25 oranges next. Check whether the remainder equals zero."
+      ],
+      "The first run has 4 full bags and 3 spare. The second has 5 full bags, zero spare, and a true equality test."
+    ],
+    "source": [
+      "Java Language Specification, chapter 14",
+      "https://docs.oracle.com/javase/specs/jls/se25/html/jls-14.html"
+    ]
+  },
+  {
+    "id": "core-java-decisions",
+    "title": "Decisions with if and else",
+    "example": "At a school gate, a sign says children at least 120 cm tall may ride. A child exactly 120 cm tall should pass.",
+    "what": "A condition is a question with a true or false answer. An if statement runs a block when a condition is true. An else block runs when it is false.",
+    "why": "Rules often have a boundary such as a minimum height. Checking it once keeps the two outcomes separate.",
+    "flow": [
+      [
+        "Measure",
+        "Read the height in centimetres."
+      ],
+      [
+        "Compare",
+        "Ask whether it meets or exceeds the minimum."
+      ],
+      [
+        "Choose",
+        "Run only the branch that matches the answer."
+      ]
+    ],
+    "filename": "Demo.java",
+    "lines": [
+      [
+        "void main() {",
+        "Java starts running the example inside this main method."
+      ],
+      [
+        "    int height = 120;",
+        "Use the height exactly on the boundary so we can check the rule."
+      ],
+      [
+        "    if (height >= 120) {",
+        "Test both greater-than and equal-to in one comparison."
+      ],
+      [
+        "        IO.println(\"Ride\");",
+        "Run this line if the comparison is true."
+      ],
+      [
+        "    } else {",
+        "Close the first branch and begin the other possible branch."
+      ],
+      [
+        "        IO.println(\"Wait\");",
+        "Run this line if the child is below the minimum."
+      ],
+      [
+        "    }",
+        "End the choice. Code after this point runs after either branch."
+      ],
+      [
+        "}",
+        "End the main method."
+      ]
+    ],
+    "output": "Ride",
+    "run": "Save the example as Demo.java in a new folder. With the Java Development Kit (JDK) 25 installed, open a terminal in that folder and run java Demo.java.",
+    "mistakes": [
+      [
+        "Leaving out the boundary",
+        "Using > would reject 120. Write down what happens at 119, 120 and 121."
+      ],
+      [
+        "Adding a semicolon after the if condition",
+        "That creates an empty step controlled by if. Put the opening brace directly after the condition."
+      ]
+    ],
+    "interview": [
+      [
+        "When does else run?",
+        "It runs when the if condition is false."
+      ],
+      [
+        "How would you allow a ride only if a ticket is also valid?",
+        "Use height >= 120 && ticketValid. The double ampersand means both conditions must be true."
+      ],
+      [
+        "Why might two separate if statements give a different result from if and else if?",
+        "Two independent questions can both be true. An if and else-if chain stops after the first matching branch."
+      ]
+    ],
+    "quiz": [
+      [
+        "Which height is the first allowed whole number?",
+        "120",
+        "119",
+        "121",
+        "At least includes the number itself."
+      ],
+      [
+        "What prints for 119?",
+        "Wait",
+        "Ride",
+        "Both lines",
+        "The condition is false."
+      ],
+      [
+        "What does && require?",
+        "Both conditions true",
+        "Either condition true",
+        "Exactly one condition true",
+        "Logical AND checks both requirements."
+      ],
+      [
+        "What does > omit here?",
+        "Height equal to 120",
+        "Height greater than 120",
+        "All short children",
+        "A strict greater-than test excludes equality."
+      ],
+      [
+        "What runs after the if/else block?",
+        "The next normal statement",
+        "Only the else branch again",
+        "Nothing can follow it",
+        "Flow rejoins after the chosen branch."
+      ]
+    ],
+    "practice": [
+      "Set the pass mark",
+      [
+        "Write an if/else that prints Pass for scores of at least 40 and Try again for smaller scores.",
+        "Run it separately with 39, 40, and 41."
+      ],
+      "The three runs print Try again, Pass, and Pass. Testing both sides and the boundary checks the rule."
+    ],
+    "source": [
+      "Java Language Specification, chapter 14",
+      "https://docs.oracle.com/javase/specs/jls/se25/html/jls-14.html"
+    ]
+  },
+  {
+    "id": "core-java-loops",
+    "title": "Loops and repeated work",
+    "example": "A librarian stamps tickets numbered 1, 2 and 3. She repeats the same action until the last number is stamped.",
+    "what": "A loop repeats a block. A for loop can give a counter its starting value, test if work remains, and update the counter after each turn. A while loop repeats while its condition is true.",
+    "why": "One loop can handle three tickets or three hundred. You change the limit instead of copying the same printing step.",
+    "flow": [
+      [
+        "Start",
+        "Set the counter to 1 once."
+      ],
+      [
+        "Test and work",
+        "If the counter is at most 3, print it."
+      ],
+      [
+        "Update",
+        "Add one to the counter, then return to the test."
+      ]
+    ],
+    "filename": "Demo.java",
+    "lines": [
+      [
+        "void main() {",
+        "Java starts running the example inside this main method."
+      ],
+      [
+        "    for (int ticket = 1; ticket <= 3; ticket++) {",
+        "Start at one. Run while ticket is at most three. The two plus signs add one after each turn."
+      ],
+      [
+        "        IO.println(ticket);",
+        "Print the current ticket once during each turn."
+      ],
+      [
+        "    }",
+        "Go back for the update and test. When the test is false, continue after the loop."
+      ],
+      [
+        "}",
+        "End the main method."
+      ]
+    ],
+    "output": "1\n2\n3",
+    "run": "Save the example as Demo.java in a new folder. With the Java Development Kit (JDK) 25 installed, open a terminal in that folder and run java Demo.java.",
+    "mistakes": [
+      [
+        "Stopping one ticket early",
+        "ticket < 3 stops before printing 3. Use <= for an inclusive last number."
+      ],
+      [
+        "Moving the counter the wrong way",
+        "Counting down while testing ticket <= 3 does not move toward the intended stop. Match the update to the test."
+      ]
+    ],
+    "interview": [
+      [
+        "When does a for loop test its condition?",
+        "Before each turn, including the first."
+      ],
+      [
+        "How many turns when the starting value is 5 here?",
+        "Zero. The first test 5 <= 3 is false."
+      ],
+      [
+        "When would a while loop be easier to read?",
+        "When the turn count is unknown, such as reading lines until the input ends. Make sure the loop changes or consumes the state it tests."
+      ]
+    ],
+    "quiz": [
+      [
+        "What is the first printed ticket?",
+        "1",
+        "0",
+        "2",
+        "The counter starts at 1."
+      ],
+      [
+        "What changes the counter after a turn?",
+        "ticket++",
+        "ticket <= 3",
+        "IO.println(ticket)",
+        "The update adds one."
+      ],
+      [
+        "Which value makes the test false first?",
+        "4",
+        "3",
+        "2",
+        "Four is the first counter greater than three."
+      ],
+      [
+        "How many lines print with ticket < 3 instead?",
+        "2",
+        "3",
+        "4",
+        "Only one and two pass the test."
+      ],
+      [
+        "Can the loop body run zero times?",
+        "Yes",
+        "Only if it prints nothing",
+        "No",
+        "The condition is checked before the body."
+      ]
+    ],
+    "practice": [
+      "Print the even seat numbers",
+      [
+        "Use a loop to print 2, 4, 6 and 8. Start at 2, use an inclusive limit, and increase by 2.",
+        "Change the limit to 1 and predict how many lines appear."
+      ],
+      "The first loop prints four lines. With limit 1, the initial condition is false and there are no lines."
+    ],
+    "source": [
+      "Java Language Specification, chapter 14",
+      "https://docs.oracle.com/javase/specs/jls/se25/html/jls-14.html"
+    ]
+  },
+  {
+    "id": "core-java-methods",
+    "title": "Methods, parameters and return values",
+    "example": "A canteen worker has a written rule to price any order. Give her the count and the unit price and she gives you a total.",
+    "what": "A method is a named group of steps. A parameter is a named input in the definition. An argument is the value passed when calling it. A return value is the result sent back to the caller.",
+    "why": "One tested price rule can serve many orders. Keeping the calculation in one place also makes a later change easier to check.",
+    "flow": [
+      [
+        "Call",
+        "Supply the count and unit price as arguments."
+      ],
+      [
+        "Calculate",
+        "The method uses its parameter values."
+      ],
+      [
+        "Return",
+        "The caller receives the computed total."
+      ]
+    ],
+    "filename": "Demo.java",
+    "lines": [
+      [
+        "int bill(int count, int price) {",
+        "Declare a method named bill. Its two inputs and its result are whole numbers."
+      ],
+      [
+        "    return count * price;",
+        "Multiply the two inputs and send the product back. This ends this call to bill."
+      ],
+      [
+        "}",
+        "Close the bill method."
+      ],
+      [
+        "void main() {",
+        "Java starts running the example inside this main method."
+      ],
+      [
+        "    int total = bill(3, 7);",
+        "Call bill with 3 as count and 7 as price. Store the returned result."
+      ],
+      [
+        "    IO.println(total);",
+        "Print 21, the result returned by the method."
+      ],
+      [
+        "}",
+        "End the main method."
+      ]
+    ],
+    "output": "21",
+    "run": "Save the example as Demo.java in a new folder. With the Java Development Kit (JDK) 25 installed, open a terminal in that folder and run java Demo.java.",
+    "mistakes": [
+      [
+        "Printing when the caller needs a value",
+        "Use return to pass the number back. Printing displays it and cannot replace a return."
+      ],
+      [
+        "Passing arguments in the wrong order",
+        "Match each position to its parameter. Mixing up two int arguments may compile even if the meaning is wrong."
+      ]
+    ],
+    "interview": [
+      [
+        "What is the difference between a parameter and an argument?",
+        "count is a name used inside the definition. The 3 supplied by bill(3, 7) is an argument."
+      ],
+      [
+        "What happens if bill changes its local count?",
+        "Java passes the int value by copy. The caller's variable keeps its original value."
+      ],
+      [
+        "How would you handle orders large enough to exceed int arithmetic?",
+        "Use long parameters and a long result, or use checked multiplication. Assigning an overflowing int product to a long afterward is too late."
+      ]
+    ],
+    "quiz": [
+      [
+        "What type does bill return?",
+        "int",
+        "void",
+        "boolean",
+        "The type before the method name is int."
+      ],
+      [
+        "Which is an argument in the example call?",
+        "7",
+        "price",
+        "int",
+        "Seven is an actual value supplied at the call."
+      ],
+      [
+        "Which word sends the result back?",
+        "return",
+        "print",
+        "void",
+        "Returning transfers a value to the caller."
+      ],
+      [
+        "What is bill(2, 9)?",
+        "18",
+        "11",
+        "29",
+        "The method multiplies its parameters."
+      ],
+      [
+        "How many parameters are declared?",
+        "2",
+        "1",
+        "3",
+        "They are count and price."
+      ]
+    ],
+    "practice": [
+      "Reuse one bill rule",
+      [
+        "Call bill twice, first for 2 items at 6 and then for 5 items at 3. Print both results.",
+        "Add the two returned totals and print the combined bill."
+      ],
+      "The separate totals are 12 and 15. The combined bill is 27."
+    ],
+    "source": [
+      "Java Language Specification, chapter 14",
+      "https://docs.oracle.com/javase/specs/jls/se25/html/jls-14.html"
+    ]
+  },
+  {
+    "id": "core-java-classes",
+    "title": "Classes, objects and constructors",
+    "example": "Each library card has the same boxes but carries a different name. One blank design can produce many filled cards.",
+    "what": "A class describes a kind of object. An object is one item made from that class. A field holds part of its state, such as the cardholder's name. A constructor sets up a new object.",
+    "why": "A class keeps related facts together. Making two cards gives each card its own name field.",
+    "flow": [
+      [
+        "Define",
+        "Describe the name and the setup rule in Card."
+      ],
+      [
+        "Construct",
+        "Use new with a name to make a card."
+      ],
+      [
+        "Read",
+        "Follow the reference, a value that points to the object, to read its field."
+      ]
+    ],
+    "filename": "Demo.java",
+    "lines": [
+      [
+        "class Card {",
+        "Define a kind of object named Card."
+      ],
+      [
+        "    String name;",
+        "Each card holds its own text value named name."
+      ],
+      [
+        "    Card(String owner) { name = owner; }",
+        "The constructor has the class name and no return type. Copy the supplied owner into this card's field."
+      ],
+      [
+        "}",
+        "Finish defining the class."
+      ],
+      [
+        "void main() {",
+        "Java starts running the example inside this main method."
+      ],
+      [
+        "    Card first = new Card(\"Mina\");",
+        "Make a fresh card and keep a reference to it in first."
+      ],
+      [
+        "    Card second = new Card(\"Ravi\");",
+        "Make another card with its own name."
+      ],
+      [
+        "    IO.println(first.name + \" and \" + second.name);",
+        "Use the dot to read each card's name and join the names with text."
+      ],
+      [
+        "}",
+        "End the main method."
+      ]
+    ],
+    "output": "Mina and Ravi",
+    "run": "Save the example as Demo.java in a new folder. With the Java Development Kit (JDK) 25 installed, open a terminal in that folder and run java Demo.java.",
+    "mistakes": [
+      [
+        "Treating Card as one real card",
+        "The class describes the kind. Use new Card(...) to make a specific item."
+      ],
+      [
+        "Expecting a second reference to copy a card",
+        "Card other = first points to the same object. Use a constructor when a separate card is needed."
+      ]
+    ],
+    "interview": [
+      [
+        "What is an instance?",
+        "An individual object of a class. first refers to one instance of Card."
+      ],
+      [
+        "Can a constructor return a String?",
+        "A constructor has no declared return type. The new expression produces the object reference."
+      ],
+      [
+        "If two variables refer to one Card, who sees a name change?",
+        "Both see the changed field when they read it. They point to the same object. This sharing can be useful or surprising."
+      ]
+    ],
+    "quiz": [
+      [
+        "Which makes a new object?",
+        "new Card(\"Mina\")",
+        "Card alone",
+        "first.name",
+        "new calls the constructor to create the card."
+      ],
+      [
+        "Which is a field?",
+        "name",
+        "owner inside the constructor",
+        "new",
+        "name belongs to each object."
+      ],
+      [
+        "How many Card objects are made here?",
+        "2",
+        "1",
+        "3",
+        "There are two new expressions."
+      ],
+      [
+        "What does second.name hold?",
+        "Ravi",
+        "Mina",
+        "Card",
+        "The second constructor receives Ravi."
+      ],
+      [
+        "What does Card copy = first copy?",
+        "The reference",
+        "All fields into a new card",
+        "The class definition",
+        "Both variables refer to one card."
+      ]
+    ],
+    "practice": [
+      "Make two school badges",
+      [
+        "Create two Card objects for Ali and Sara. Make another variable point to Ali's card.",
+        "Change the name through that extra reference to A. Print the names through the original two references."
+      ],
+      "The names print A and Sara. Only the object shared by the first and extra references changed."
+    ],
+    "source": [
+      "Java Language Specification, classes",
+      "https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html"
+    ]
+  },
+  {
+    "id": "core-java-encapsulation",
+    "title": "Encapsulation and private fields",
+    "example": "A shop uses a cash drawer with a slot. A worker follows a rule to add cash. Customers cannot directly set the drawer's total.",
+    "what": "Encapsulation means placing data and the steps that control it together. A private field restricts direct access. Methods let the class enforce its rules before changing that field.",
+    "why": "If every caller could set stock to any number, one mistake could record negative stock. A method can protect the rule in one place.",
+    "flow": [
+      [
+        "Hide",
+        "Keep the count in a private field."
+      ],
+      [
+        "Check",
+        "Examine each proposed delivery."
+      ],
+      [
+        "Update",
+        "Add stock only for a positive delivery within the allowed range."
+      ]
+    ],
+    "filename": "Demo.java",
+    "lines": [
+      [
+        "class Shelf {",
+        "Define a shelf that owns its count."
+      ],
+      [
+        "    private int stock;",
+        "Only code with the permitted class access can use this field directly. The int field starts at zero."
+      ],
+      [
+        "    void deliver(int n) { if (n > 0) stock = Math.addExact(stock, n); }",
+        "Ignore non-positive deliveries. addExact raises an error if the sum is too large for int."
+      ],
+      [
+        "    int count() { return stock; }",
+        "Give callers the count without giving them a way to assign it."
+      ],
+      [
+        "}",
+        "End the class."
+      ],
+      [
+        "void main() {",
+        "Java starts running the example inside this main method."
+      ],
+      [
+        "    Shelf shelf = new Shelf();",
+        "Create a shelf with zero stock."
+      ],
+      [
+        "    shelf.deliver(4);",
+        "Add the valid delivery."
+      ],
+      [
+        "    shelf.deliver(-2);",
+        "The check ignores the negative delivery."
+      ],
+      [
+        "    IO.println(shelf.count());",
+        "Ask the shelf for its protected count."
+      ],
+      [
+        "}",
+        "End the main method."
+      ]
+    ],
+    "output": "4",
+    "run": "Save the example as Demo.java in a new folder. With the Java Development Kit (JDK) 25 installed, open a terminal in that folder and run java Demo.java.",
+    "mistakes": [
+      [
+        "Giving every field an unrestricted setter",
+        "Offer actions such as deliver or sell. Check the rules those actions need."
+      ],
+      [
+        "Returning a private changeable list directly",
+        "A caller could change the list through the returned reference. Return a suitable copy or read-only view when the rule requires it."
+      ]
+    ],
+    "interview": [
+      [
+        "What does private do?",
+        "It restricts direct access to a member. Other independent classes must use the access you provide."
+      ],
+      [
+        "Is a private field enough to keep stock valid?",
+        "No. A public method can still set a bad value. Each change must preserve the rule."
+      ],
+      [
+        "Two workers update one shelf at once. Does encapsulation alone protect the count?",
+        "No. The design also needs a way to coordinate updates, such as a shared lock or an atomic update."
+      ]
+    ],
+    "quiz": [
+      [
+        "Which field holds the running count?",
+        "stock",
+        "n",
+        "shelf",
+        "stock belongs to the Shelf object."
+      ],
+      [
+        "Which method reads the value?",
+        "count",
+        "deliver",
+        "addExact",
+        "count returns the private field."
+      ],
+      [
+        "What happens to a delivery of zero here?",
+        "It is ignored",
+        "It clears the shelf",
+        "It doubles stock",
+        "The method acts only when n is positive."
+      ],
+      [
+        "After deliver(4) and deliver(-2), what prints?",
+        "4",
+        "2",
+        "-2",
+        "The second call fails the positive check."
+      ],
+      [
+        "Which change would weaken the rule?",
+        "A method accepting any stock value",
+        "Keeping stock private",
+        "Checking overflow",
+        "An unchecked setter bypasses the delivery check."
+      ]
+    ],
+    "practice": [
+      "Add a guarded sale",
+      [
+        "Add boolean sell(int n). Reject n below 1 or above stock. Otherwise subtract n and return true.",
+        "Deliver 5. Try selling 6, then 2. Print each result and the final count."
+      ],
+      "The results are false and true. Stock stays at 5 after the first call and ends at 3."
+    ],
+    "source": [
+      "Java Language Specification, classes",
+      "https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html"
+    ]
+  },
+  {
+    "id": "core-java-inheritance",
+    "title": "Inheritance with extends",
+    "example": "A school bus is a vehicle. It can use a general vehicle rule and also have a rule for its school route.",
+    "what": "Inheritance lets a class extend another class. The parent is the superclass. The child is the subclass. A child can use accessible parent methods and add its own behavior.",
+    "why": "A common rule can live in one parent when the child really is a kind of the parent. This keeps copies of that rule from drifting apart.",
+    "flow": [
+      [
+        "Parent",
+        "Define a general vehicle action."
+      ],
+      [
+        "Child",
+        "Declare a school bus that extends Vehicle."
+      ],
+      [
+        "Use",
+        "Call the inherited action and the child's extra action on one bus."
+      ]
+    ],
+    "filename": "Demo.java",
+    "lines": [
+      [
+        "class Vehicle { String move() { return \"Moving\"; } }",
+        "Define a parent with a method that returns the word Moving."
+      ],
+      [
+        "class Bus extends Vehicle {",
+        "Define Bus as a child of Vehicle."
+      ],
+      [
+        "    String route() { return \"School\"; }",
+        "Add an action specific to a bus."
+      ],
+      [
+        "}",
+        "End the child class."
+      ],
+      [
+        "void main() {",
+        "Java starts running the example inside this main method."
+      ],
+      [
+        "    Bus bus = new Bus();",
+        "Construct one Bus object."
+      ],
+      [
+        "    IO.println(bus.move() + \" to \" + bus.route());",
+        "Use both the inherited move and the route declared in Bus."
+      ],
+      [
+        "}",
+        "End the main method."
+      ]
+    ],
+    "output": "Moving to School",
+    "run": "Save the example as Demo.java in a new folder. With the Java Development Kit (JDK) 25 installed, open a terminal in that folder and run java Demo.java.",
+    "mistakes": [
+      [
+        "Using inheritance just to borrow a utility",
+        "Ask whether the child can really act as the parent. A bus has an engine, so a field for the engine better describes that relation."
+      ],
+      [
+        "Expecting constructors to be inherited",
+        "A subclass has its own constructors. Constructing the parent part is a separate step in creating the object."
+      ]
+    ],
+    "interview": [
+      [
+        "Which Java word gives a class a parent?",
+        "extends. A class has at most one direct superclass."
+      ],
+      [
+        "Can a child directly read a private parent field from an unrelated top-level child class?",
+        "No. The parent can provide suitable methods for controlled access."
+      ],
+      [
+        "When is a parent-child design a poor fit?",
+        "When callers relying on a parent promise break for the child. For example, a child that refuses the parent's normal action may need a different design."
+      ]
+    ],
+    "quiz": [
+      [
+        "Which is the superclass?",
+        "Vehicle",
+        "Bus",
+        "School",
+        "Bus extends Vehicle."
+      ],
+      [
+        "What does Bus add?",
+        "route",
+        "move",
+        "String itself",
+        "route is declared in the child."
+      ],
+      [
+        "How many direct superclasses can a Java class have?",
+        "At most one",
+        "Any number",
+        "Exactly two",
+        "Java uses single inheritance for classes."
+      ],
+      [
+        "Is a Bus usable as a Vehicle?",
+        "Yes",
+        "Only if it has no methods",
+        "Only if it is private",
+        "Every Bus in this hierarchy is a Vehicle."
+      ],
+      [
+        "Which relation best fits a bus and an engine?",
+        "A bus has an engine",
+        "A bus is an engine",
+        "An engine extends every bus",
+        "A field can express the has-a relationship."
+      ]
+    ],
+    "practice": [
+      "Add another vehicle",
+      [
+        "Define Bike extends Vehicle and give it a bell method returning Ring.",
+        "Print move and bell on a Bike. Check whether calling bus.bell() would compile."
+      ],
+      "The bike can print Moving and Ring. Bus has no bell method in this design."
+    ],
+    "source": [
+      "Java Language Specification, classes",
+      "https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html"
+    ]
+  },
+  {
+    "id": "core-java-polymorphism",
+    "title": "Polymorphism and overriding",
+    "example": "The same school bell button can trigger a different sound in the hall and the yard. The caller asks for one action and the device chooses how it behaves.",
+    "what": "Polymorphism lets the same method call use different implementations. Overriding means a child supplies its own version of an inherited instance method. Java chooses the version using the actual object.",
+    "why": "A caller can work with a general type. New kinds can supply behavior without adding a long chain of type tests to that caller.",
+    "flow": [
+      [
+        "Declare",
+        "Describe the general sound action."
+      ],
+      [
+        "Override",
+        "Give the child a matching method with its own result."
+      ],
+      [
+        "Dispatch",
+        "At run time Java looks at the actual object for the implementation."
+      ]
+    ],
+    "filename": "Demo.java",
+    "lines": [
+      [
+        "class Bell { String sound() { return \"Ding\"; } }",
+        "Define the general bell action."
+      ],
+      [
+        "class YardBell extends Bell {",
+        "A yard bell is a kind of bell."
+      ],
+      [
+        "    @Override String sound() { return \"Gong\"; }",
+        "Override sound. The annotation asks Java to check that this really overrides a method."
+      ],
+      [
+        "}",
+        "End the child class."
+      ],
+      [
+        "void main() {",
+        "Java starts running the example inside this main method."
+      ],
+      [
+        "    Bell bell = new YardBell();",
+        "The variable is declared as Bell. The object it refers to is a YardBell."
+      ],
+      [
+        "    IO.println(bell.sound());",
+        "Java calls the YardBell implementation because of the actual object."
+      ],
+      [
+        "}",
+        "End the main method."
+      ]
+    ],
+    "output": "Gong",
+    "run": "Save the example as Demo.java in a new folder. With the Java Development Kit (JDK) 25 installed, open a terminal in that folder and run java Demo.java.",
+    "mistakes": [
+      [
+        "Adding a parameter by accident",
+        "A different parameter list makes another method. Use @Override to catch this error."
+      ],
+      [
+        "Expecting fields to work like overridden methods",
+        "Field access uses the declared reference type. Put changeable behavior behind instance methods."
+      ]
+    ],
+    "interview": [
+      [
+        "Which sound runs here?",
+        "YardBell.sound runs, returning Gong."
+      ],
+      [
+        "How is overloading different?",
+        "Overloading means using the same name with different parameter lists. The compiler picks among those signatures before the program runs."
+      ],
+      [
+        "Why can a Bell variable call sound but not a new yardOnly method?",
+        "The compiler checks the available method signatures using Bell. Run-time dispatch then chooses an implementation of the chosen instance method."
+      ]
+    ],
+    "quiz": [
+      [
+        "What is the declared type of bell?",
+        "Bell",
+        "YardBell",
+        "String",
+        "The type on the left of the declaration is Bell."
+      ],
+      [
+        "What is the actual object type?",
+        "YardBell",
+        "Bell only",
+        "IO",
+        "new YardBell creates the child object."
+      ],
+      [
+        "What is printed?",
+        "Gong",
+        "Ding",
+        "Both",
+        "The child overrides sound."
+      ],
+      [
+        "Which spelling tells the compiler to check overriding?",
+        "@Override",
+        "@Overload",
+        "extends()",
+        "The annotation checks the method against a parent or interface method."
+      ],
+      [
+        "Adding sound(int volume) changes what?",
+        "It adds an overload",
+        "It overrides sound()",
+        "It changes the field type",
+        "The parameter list is different."
+      ]
+    ],
+    "practice": [
+      "Give the hall a different sound",
+      [
+        "Add HallBell extends Bell. Override sound to return Chime.",
+        "Set a Bell variable first to new YardBell() and then to new HallBell(). Print sound each time."
+      ],
+      "The calls have identical spelling. They print Gong and Chime because the actual objects differ."
+    ],
+    "source": [
+      "Java Language Specification, classes",
+      "https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html"
+    ]
+  },
+  {
+    "id": "core-java-abstraction",
+    "title": "Abstraction and abstract classes",
+    "example": "A recipe book can say that every drink has a price while leaving each drink's price to a separate recipe.",
+    "what": "Abstraction shows the actions a caller needs while leaving out details that may vary. An abstract class can supply shared code and declare an abstract method, which has a name and type but no body.",
+    "why": "A shared calculation can use a price without knowing how each drink decides it. Concrete classes are classes complete enough to create objects from.",
+    "flow": [
+      [
+        "Promise",
+        "The general Drink type requires price."
+      ],
+      [
+        "Fill in",
+        "Tea provides a whole-number price."
+      ],
+      [
+        "Reuse",
+        "A shared method uses the price to calculate a pair."
+      ]
+    ],
+    "filename": "Demo.java",
+    "lines": [
+      [
+        "abstract class Drink {",
+        "Declare a general class that cannot be used directly with new."
+      ],
+      [
+        "    abstract int price();",
+        "Require a price method. A concrete child must supply any still-missing implementation."
+      ],
+      [
+        "    int pairCost() { return 2 * price(); }",
+        "Share the rule for two drinks. The call to price uses the actual object."
+      ],
+      [
+        "}",
+        "End the general class."
+      ],
+      [
+        "class Tea extends Drink { int price() { return 8; } }",
+        "A concrete Tea supplies its price so it can be created."
+      ],
+      [
+        "void main() {",
+        "Java starts running the example inside this main method."
+      ],
+      [
+        "    Drink drink = new Tea();",
+        "Hold a real Tea through the general Drink type."
+      ],
+      [
+        "    IO.println(drink.pairCost());",
+        "Use twice the tea price, which gives sixteen."
+      ],
+      [
+        "}",
+        "End the main method."
+      ]
+    ],
+    "output": "16",
+    "run": "Save the example as Demo.java in a new folder. With the Java Development Kit (JDK) 25 installed, open a terminal in that folder and run java Demo.java.",
+    "mistakes": [
+      [
+        "Creating new Drink()",
+        "Create a complete child such as Tea. The abstract parent cannot be created directly."
+      ],
+      [
+        "Thinking every method must be abstract",
+        "An abstract class can contain implemented methods, fields and constructors too."
+      ]
+    ],
+    "interview": [
+      [
+        "What is an abstract method?",
+        "A required method declared without an implementation in that declaration."
+      ],
+      [
+        "Why can pairCost have a body?",
+        "The rule for two drinks is shared. Only the single price needs a different implementation."
+      ],
+      [
+        "Could a child leave price unimplemented?",
+        "Yes if the child is abstract too and no other implementation satisfies it. A concrete child must provide the remaining required behavior."
+      ]
+    ],
+    "quiz": [
+      [
+        "Which class is abstract?",
+        "Drink",
+        "Tea",
+        "IO",
+        "Drink is declared with the abstract keyword."
+      ],
+      [
+        "Which method is shared and implemented?",
+        "pairCost",
+        "price in Drink",
+        "main in Drink",
+        "pairCost contains a return statement."
+      ],
+      [
+        "What price does Tea provide?",
+        "8",
+        "2",
+        "16",
+        "The child returns eight."
+      ],
+      [
+        "What does pairCost return for Tea?",
+        "16",
+        "8",
+        "4",
+        "It doubles the result of price."
+      ],
+      [
+        "Which creation is allowed?",
+        "new Tea()",
+        "new Drink()",
+        "new abstract()",
+        "Tea supplies the required method."
+      ]
+    ],
+    "practice": [
+      "Price a second drink",
+      [
+        "Make Juice extend Drink and return 11 from price.",
+        "Print pairCost for Juice and for Tea. Keep just one implementation of pairCost."
+      ],
+      "Juice costs 22 for two and Tea costs 16 for two."
+    ],
+    "source": [
+      "Java Language Specification, classes",
+      "https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html"
+    ]
+  },
+  {
+    "id": "core-java-interfaces",
+    "title": "Interfaces and contracts",
+    "example": "A school desk accepts any ticket that can report its price. It does not care whether the ticket is for a meal or a bus ride.",
+    "what": "An interface is a type that describes actions its users can call. A class implements the interface by providing its required methods. A contract is the behavior those methods promise.",
+    "why": "Unrelated classes can agree to the same contract. A checkout calculation can then use any of them through one type.",
+    "flow": [
+      [
+        "Describe",
+        "Declare the action an item must support."
+      ],
+      [
+        "Implement",
+        "A meal ticket provides a price using that method."
+      ],
+      [
+        "Call",
+        "Checkout reads the price through the interface."
+      ]
+    ],
+    "filename": "Demo.java",
+    "lines": [
+      [
+        "interface Priced { int price(); }",
+        "Declare the price action. This interface method is public and abstract by default."
+      ],
+      [
+        "class Meal implements Priced {",
+        "Say that Meal fulfills the Priced contract."
+      ],
+      [
+        "    public int price() { return 12; }",
+        "Supply the required public method, returning twelve."
+      ],
+      [
+        "}",
+        "End the implementing class."
+      ],
+      [
+        "void main() {",
+        "Java starts running the example inside this main method."
+      ],
+      [
+        "    Priced item = new Meal();",
+        "Refer to a Meal using the interface type."
+      ],
+      [
+        "    IO.println(item.price());",
+        "Ask for the price without needing a Meal-specific action."
+      ],
+      [
+        "}",
+        "End the main method."
+      ]
+    ],
+    "output": "12",
+    "run": "Save the example as Demo.java in a new folder. With the Java Development Kit (JDK) 25 installed, open a terminal in that folder and run java Demo.java.",
+    "mistakes": [
+      [
+        "Making the implementation less accessible",
+        "The interface method here is public. Use public on the implementing method too."
+      ],
+      [
+        "Trying to store a different per-object price in an interface field",
+        "Interface fields are constants. Store an item's changing state in the implementing class."
+      ]
+    ],
+    "interview": [
+      [
+        "Which word connects Meal to Priced?",
+        "implements connects a class to an interface it fulfills."
+      ],
+      [
+        "Can one class implement two interfaces?",
+        "Yes, if it satisfies their requirements and resolves method conflicts where needed."
+      ],
+      [
+        "When would you prefer an interface to an abstract base class?",
+        "Use an interface for a role that unrelated classes can play. Use a base class when shared instance state or a shared construction process belongs in a common family."
+      ]
+    ],
+    "quiz": [
+      [
+        "What action does Priced promise?",
+        "price()",
+        "sell()",
+        "count()",
+        "It declares just the price method."
+      ],
+      [
+        "Which access level does Meal.price need here?",
+        "public",
+        "private",
+        "Package-only",
+        "A class cannot narrow the public interface method."
+      ],
+      [
+        "What is the printed price?",
+        "12",
+        "0",
+        "1",
+        "The Meal implementation returns twelve."
+      ],
+      [
+        "Can another class implement Priced?",
+        "Yes",
+        "Only if it extends Meal",
+        "Only once in the program",
+        "Any class satisfying the contract can implement it."
+      ],
+      [
+        "What does an interface variable hold here?",
+        "A reference to a Meal",
+        "A copy of the interface file",
+        "An integer price directly",
+        "The object implements the variable's interface type."
+      ]
+    ],
+    "practice": [
+      "Add a bus ticket",
+      [
+        "Implement Priced with a BusTicket that returns 7.",
+        "Add a method int doublePrice(Priced p) that returns twice p.price(). Call it with a Meal and a BusTicket."
+      ],
+      "The results are 24 and 14. The same method handles both objects through their interface."
+    ],
+    "source": [
+      "Java Language Specification, classes",
+      "https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html"
+    ]
+  },
+  {
+    "id": "core-java-strings",
+    "title": "Strings and text comparison",
+    "example": "A shop prints a name tag after removing spaces from the ends of a student's name. The original order slip still has those spaces.",
+    "what": "A String holds text. It is immutable, which means its contents cannot change after creation. A text operation can give you a new string. Comparing contents asks if the characters match.",
+    "why": "A name with extra spaces may fail a lookup. Cleaning the input and comparing its contents helps find the intended name.",
+    "flow": [
+      [
+        "Read",
+        "Keep the supplied text unchanged in raw."
+      ],
+      [
+        "Clean",
+        "Ask strip to remove leading and trailing white space."
+      ],
+      [
+        "Compare",
+        "Check the cleaned text against the expected name."
+      ]
+    ],
+    "filename": "Demo.java",
+    "lines": [
+      [
+        "void main() {",
+        "Java starts running the example inside this main method."
+      ],
+      [
+        "    String raw = \"  Mina  \";",
+        "Keep the name including the spaces inside the quotes."
+      ],
+      [
+        "    String clean = raw.strip();",
+        "Obtain text with the spaces at the ends removed. raw still has its original value."
+      ],
+      [
+        "    IO.println(clean.equals(\"Mina\"));",
+        "equals compares the contents. The cleaned name matches."
+      ],
+      [
+        "    IO.println(raw.length());",
+        "length counts UTF-16 code units. For these basic letters and spaces, there are eight."
+      ],
+      [
+        "}",
+        "End the main method."
+      ]
+    ],
+    "output": "true\n8",
+    "run": "Save the example as Demo.java in a new folder. With the Java Development Kit (JDK) 25 installed, open a terminal in that folder and run java Demo.java.",
+    "mistakes": [
+      [
+        "Testing text using ==",
+        "Use equals for matching contents. Two different String objects may contain equal text."
+      ],
+      [
+        "Ignoring the returned text",
+        "Save or use the result of strip. Calling raw.strip() alone cannot change the contents of raw."
+      ]
+    ],
+    "interview": [
+      [
+        "What does immutable mean?",
+        "The contents of a particular String stay the same. A variable can still be assigned a different String."
+      ],
+      [
+        "Why can == seem to work for two identical literals?",
+        "Java shares certain constant strings, so their references can be identical. Equal text from other sources need not share one reference."
+      ],
+      [
+        "Why might length look wrong for a name containing an emoji?",
+        "length counts UTF-16 code units. A single Unicode code point can need two units, and one visible character may contain multiple code points."
+      ]
+    ],
+    "quiz": [
+      [
+        "What does strip remove?",
+        "White space at the ends",
+        "Every space in a sentence",
+        "All capital letters",
+        "strip removes leading and trailing white space."
+      ],
+      [
+        "Which compares text contents?",
+        "equals",
+        "== in every case",
+        "length",
+        "equals checks character content."
+      ],
+      [
+        "What is clean.length() here?",
+        "4",
+        "8",
+        "2",
+        "Mina contains four basic letters."
+      ],
+      [
+        "What is raw.length() after strip?",
+        "8",
+        "4",
+        "0",
+        "raw is unchanged."
+      ],
+      [
+        "Which can change after creating a String?",
+        "Which string a non-final variable refers to",
+        "The letters inside that original String",
+        "The meaning of equals",
+        "Assigning a reference is different from changing contents."
+      ]
+    ],
+    "practice": [
+      "Clean a book label",
+      [
+        "Start with \"  Math Book  \". Print its stripped result and test equality with \"Math Book\".",
+        "Print the original and cleaned lengths. Keep the space between the two words."
+      ],
+      "The test is true. The lengths are 13 and 9. Only the four outer spaces were removed."
+    ],
+    "source": [
+      "Java SE 25 API",
+      "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/module-summary.html"
+    ],
+    "legacy": "Java 8 examples often use trim(). strip(), added in Java 11, uses Java's Unicode-aware white-space rule."
+  },
+  {
+    "id": "core-java-exceptions",
+    "title": "Exceptions and recovery",
+    "example": "A shop expects a number in a price box. A customer types tea. The cashier can explain the problem and let the customer correct it.",
+    "what": "An exception signals a problem that interrupts the usual steps. A try block contains work that may fail. A matching catch block handles the reported kind of problem.",
+    "why": "An expected input error should give a clear response. Keeping the failed conversion separate also avoids using an invented price.",
+    "flow": [
+      [
+        "Attempt",
+        "Try to turn the supplied text into a whole number."
+      ],
+      [
+        "Signal",
+        "Java reports NumberFormatException for invalid text."
+      ],
+      [
+        "Recover",
+        "The matching catch prints a correction message."
+      ]
+    ],
+    "filename": "Demo.java",
+    "lines": [
+      [
+        "void main() {",
+        "Java starts running the example inside this main method."
+      ],
+      [
+        "    String entered = \"tea\";",
+        "Use a text value that cannot represent a whole number."
+      ],
+      [
+        "    try {",
+        "Begin the steps that may report a conversion problem."
+      ],
+      [
+        "        int price = Integer.parseInt(entered);",
+        "Ask Java to read an int from the text. It throws an exception here."
+      ],
+      [
+        "        IO.println(price);",
+        "This runs only if conversion succeeds."
+      ],
+      [
+        "    } catch (NumberFormatException problem) {",
+        "Catch the specific exception produced for invalid integer text."
+      ],
+      [
+        "        IO.println(\"Enter a whole number\");",
+        "Give a message the user can act on."
+      ],
+      [
+        "    }",
+        "End the handler. Normal execution can continue after it."
+      ],
+      [
+        "}",
+        "End the main method."
+      ]
+    ],
+    "output": "Enter a whole number",
+    "run": "Save the example as Demo.java in a new folder. With the Java Development Kit (JDK) 25 installed, open a terminal in that folder and run java Demo.java.",
+    "mistakes": [
+      [
+        "Catching every Exception and continuing silently",
+        "Catch a failure you understand. Return a clear response or let a caller handle it."
+      ],
+      [
+        "Expecting catch to resume at the failed line",
+        "After the handler finishes, flow continues after the try/catch. Retrying needs an explicit new attempt."
+      ]
+    ],
+    "interview": [
+      [
+        "What happens to the line after parseInt here?",
+        "The conversion fails, so the print inside try is skipped."
+      ],
+      [
+        "How is a checked exception different?",
+        "Java requires a checked exception that may escape a method to be caught or declared. NumberFormatException is unchecked."
+      ],
+      [
+        "A file read fails halfway. How can the program release the file handle?",
+        "Open an AutoCloseable resource with try-with-resources. Java calls close when leaving that block, including when an exception escapes."
+      ]
+    ],
+    "quiz": [
+      [
+        "Which input succeeds with parseInt here?",
+        "\"12\"",
+        "\"tea\"",
+        "\"12.5\"",
+        "Twelve is valid whole-number text."
+      ],
+      [
+        "Which block handles the bad input?",
+        "catch",
+        "The print inside try",
+        "The String declaration",
+        "The catch matches NumberFormatException."
+      ],
+      [
+        "What is printed for tea?",
+        "Enter a whole number",
+        "0",
+        "tea",
+        "The failing conversion skips the normal print."
+      ],
+      [
+        "Does catch retry automatically?",
+        "No",
+        "Once",
+        "Until success",
+        "Retrying is a separate control-flow decision."
+      ],
+      [
+        "What if the int text is above Integer.MAX_VALUE?",
+        "Conversion can throw NumberFormatException",
+        "It always becomes zero",
+        "It becomes a long automatically",
+        "parseInt requires a value in the int range."
+      ]
+    ],
+    "practice": [
+      "Check three price tags",
+      [
+        "Run the example with \"7\", \"7.5\", and \"seven\" in separate runs.",
+        "Explain why a price that is a real number can still fail this particular conversion."
+      ],
+      "The first prints 7. Both other runs print the correction message because parseInt expects whole-number text."
+    ],
+    "source": [
+      "Java SE 25 API",
+      "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/module-summary.html"
+    ]
+  },
+  {
+    "id": "core-java-collections",
+    "title": "Collections and iteration",
+    "example": "A teacher gathers permission slips in a tray. For counting and reading every slip, she can use the same routine whatever style of tray she has.",
+    "what": "A collection is a group of objects managed by one object. Collection is a Java interface for common operations such as size and contains. Iteration means visiting the elements one at a time.",
+    "why": "Code that only reads a group can accept the common interface. The caller can choose an ordered list or a set of distinct items.",
+    "flow": [
+      [
+        "Gather",
+        "Make a collection containing the two names."
+      ],
+      [
+        "Visit",
+        "The enhanced for loop takes each element in turn."
+      ],
+      [
+        "Count",
+        "Ask the collection how many elements it holds."
+      ]
+    ],
+    "filename": "Demo.java",
+    "lines": [
+      [
+        "void main() {",
+        "Java starts running the example inside this main method."
+      ],
+      [
+        "    Collection<String> names = List.of(\"Asha\", \"Dev\");",
+        "Use the common Collection interface. List.of supplies an unmodifiable list in the written order."
+      ],
+      [
+        "    for (String name : names) {",
+        "The colon means visit each name from this collection."
+      ],
+      [
+        "        IO.println(name);",
+        "Show the value from this turn."
+      ],
+      [
+        "    }",
+        "Finish visiting the names."
+      ],
+      [
+        "    IO.println(names.size());",
+        "size returns the element count, which is two."
+      ],
+      [
+        "}",
+        "End the main method."
+      ]
+    ],
+    "output": "Asha\nDev\n2",
+    "run": "Save the example as Demo.java in a new folder. With the Java Development Kit (JDK) 25 installed, open a terminal in that folder and run java Demo.java.",
+    "mistakes": [
+      [
+        "Assuming all collections support position numbers",
+        "Only suitable types such as List promise access by index. Collection itself has no get(index) method."
+      ],
+      [
+        "Removing directly while using a for-each loop",
+        "On many changeable collections this can break the iteration. Use a supported iterator removal operation or removeIf where appropriate."
+      ]
+    ],
+    "interview": [
+      [
+        "What does size count?",
+        "It counts the elements currently in the collection."
+      ],
+      [
+        "Is a Map a Collection in Java's type hierarchy?",
+        "No. Map represents key-value pairs and has collection views such as values and entrySet."
+      ],
+      [
+        "Should a method that only counts items require ArrayList?",
+        "Usually accept a wider useful type such as Collection. A method that genuinely needs indexed reads can ask for List."
+      ]
+    ],
+    "quiz": [
+      [
+        "What visits every element here?",
+        "An enhanced for loop",
+        "size alone",
+        "A constructor",
+        "Each turn receives one element."
+      ],
+      [
+        "What is printed last?",
+        "2",
+        "Dev",
+        "0",
+        "size is printed after both names."
+      ],
+      [
+        "Does Collection promise index access?",
+        "No",
+        "Always",
+        "Only for text",
+        "Index access belongs to list-like types."
+      ],
+      [
+        "Which is a Collection subtype?",
+        "List",
+        "Map",
+        "String",
+        "List extends Collection."
+      ],
+      [
+        "Can List.of(...) be changed by adding an item?",
+        "No",
+        "Yes, always",
+        "Only the first item",
+        "The returned list is unmodifiable."
+      ]
+    ],
+    "practice": [
+      "Count names with a condition",
+      [
+        "Use List.of(\"Ali\", \"Meera\", \"Dev\") as a Collection of strings. Walk through the names with an enhanced for loop.",
+        "Increase a counter only when the name length is three. Print it after the loop."
+      ],
+      "Ali and Dev meet the test. The final counter is 2."
+    ],
+    "source": [
+      "Java SE 25 API",
+      "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/module-summary.html"
+    ]
+  },
+  {
+    "id": "core-java-lists",
+    "title": "Lists and ArrayList",
+    "example": "A lunch queue has a first, second and third student. Two students with the same name can stand in different places.",
+    "what": "A List is a collection with positions and a defined order. An index is a position number starting at zero. ArrayList is a changeable list backed by a growable array of slots.",
+    "why": "Use a list when position or repeats matter. You can read the item at a known position and insert another at a chosen place.",
+    "flow": [
+      [
+        "Append",
+        "Put names at the end in arrival order."
+      ],
+      [
+        "Insert",
+        "Add a name at index 1 and shift later names right."
+      ],
+      [
+        "Read",
+        "Use a zero-based index to pick a name."
+      ]
+    ],
+    "filename": "Demo.java",
+    "lines": [
+      [
+        "void main() {",
+        "Java starts running the example inside this main method."
+      ],
+      [
+        "    List<String> line = new ArrayList<>();",
+        "Create an empty changeable list of text values. The diamond lets Java infer the element type."
+      ],
+      [
+        "    line.add(\"Ali\");",
+        "Append Ali at index zero."
+      ],
+      [
+        "    line.add(\"Dev\");",
+        "Append Dev at index one."
+      ],
+      [
+        "    line.add(1, \"Mina\");",
+        "Insert Mina before Dev. Dev moves to index two."
+      ],
+      [
+        "    IO.println(line.get(2));",
+        "Read the third element without removing it."
+      ],
+      [
+        "}",
+        "End the main method."
+      ]
+    ],
+    "output": "Dev",
+    "run": "Save the example as Demo.java in a new folder. With the Java Development Kit (JDK) 25 installed, open a terminal in that folder and run java Demo.java.",
+    "mistakes": [
+      [
+        "Using size as the last readable index",
+        "For a nonempty list the last readable index is size() - 1."
+      ],
+      [
+        "Removing an Integer from a list by accident as an index",
+        "For List<Integer>, remove(1) requests index 1. Use remove(Integer.valueOf(1)) to request the value."
+      ]
+    ],
+    "interview": [
+      [
+        "Can two equal names appear in one List?",
+        "Yes. Lists allow duplicate elements."
+      ],
+      [
+        "Why can inserting at index zero be expensive in an ArrayList?",
+        "Existing elements need to shift right to make space. Appending often needs less work."
+      ],
+      [
+        "A class returns its changeable internal list. What could go wrong?",
+        "A caller could reorder or remove entries behind its back. Return a suitable copy such as List.copyOf if callers only need a snapshot and values are allowed."
+      ]
+    ],
+    "quiz": [
+      [
+        "Where is the first element?",
+        "Index 0",
+        "Index 1",
+        "Index -1",
+        "Java list positions start at zero."
+      ],
+      [
+        "What is line.size() after the insertion?",
+        "3",
+        "2",
+        "1",
+        "There are three names."
+      ],
+      [
+        "Which name is at index 1?",
+        "Mina",
+        "Dev",
+        "Ali",
+        "Insertion placed Mina there."
+      ],
+      [
+        "What does get do?",
+        "Read an item",
+        "Remove an item",
+        "Sort the list",
+        "Reading leaves the list unchanged."
+      ],
+      [
+        "What happens if get(3) runs here?",
+        "An index exception",
+        "It returns null",
+        "It returns Dev",
+        "Valid indices are 0 through 2."
+      ]
+    ],
+    "practice": [
+      "Reorder three tasks",
+      [
+        "Make a changeable list with Wash and Serve. Insert Cook between them.",
+        "Print the list. Remove the first task by index and print the new first task."
+      ],
+      "The list prints [Wash, Cook, Serve]. After removing index 0 the first task is Cook."
+    ],
+    "source": [
+      "Java SE 25 API",
+      "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/module-summary.html"
+    ]
+  },
+  {
+    "id": "core-java-sets",
+    "title": "Sets and unique values",
+    "example": "At a school event, a student may scan a pass twice. The attendance register should count that student once.",
+    "what": "A Set stores distinct elements. A HashSet uses a hash, a number derived from a value, to help locate it. Equality determines whether two entries represent the same element.",
+    "why": "A set is suitable for membership questions such as whether a pass was already seen. You need no separate loop comparing every stored pass yourself.",
+    "flow": [
+      [
+        "Add",
+        "The first pass becomes a member."
+      ],
+      [
+        "Match",
+        "A repeated equal pass is already present."
+      ],
+      [
+        "Count",
+        "The size counts distinct passes."
+      ]
+    ],
+    "filename": "Demo.java",
+    "lines": [
+      [
+        "void main() {",
+        "Java starts running the example inside this main method."
+      ],
+      [
+        "    Set<String> passes = new HashSet<>();",
+        "Make an empty set of text passes."
+      ],
+      [
+        "    IO.println(passes.add(\"P1\"));",
+        "The first insertion changes the set, so add returns true."
+      ],
+      [
+        "    IO.println(passes.add(\"P1\"));",
+        "The equal pass is already present. add returns false."
+      ],
+      [
+        "    IO.println(passes.size());",
+        "Only one distinct pass was recorded."
+      ],
+      [
+        "}",
+        "End the main method."
+      ]
+    ],
+    "output": "true\nfalse\n1",
+    "run": "Save the example as Demo.java in a new folder. With the Java Development Kit (JDK) 25 installed, open a terminal in that folder and run java Demo.java.",
+    "mistakes": [
+      [
+        "Expecting HashSet to remember arrival order",
+        "Use LinkedHashSet when insertion order matters. HashSet does not promise it."
+      ],
+      [
+        "Changing the fields used for hashing after insertion",
+        "Use stable values for set members. A changed hash may stop later lookups from finding the member correctly."
+      ]
+    ],
+    "interview": [
+      [
+        "What does contains test?",
+        "It asks whether an equal element is a member of the set."
+      ],
+      [
+        "Does the same hash always mean equal values?",
+        "No. Different values can share a hash. Equality resolves matches."
+      ],
+      [
+        "Why implement hashCode when overriding equals for a key type?",
+        "Equal objects must return the same hash code. Violating that rule can break hash-based collection behavior."
+      ]
+    ],
+    "quiz": [
+      [
+        "What does the second add return?",
+        "false",
+        "true",
+        "null",
+        "The repeated value does not change the set."
+      ],
+      [
+        "How many P1 values remain?",
+        "1",
+        "2",
+        "0",
+        "A set keeps distinct elements."
+      ],
+      [
+        "What can HashSet promise about insertion order?",
+        "No such guarantee",
+        "Always first to last",
+        "Always sorted",
+        "Choose a set implementation according to the ordering you need."
+      ],
+      [
+        "What does contains(\"P1\") return now?",
+        "true",
+        "false",
+        "2",
+        "P1 is a member."
+      ],
+      [
+        "Can different values share a hash?",
+        "Yes",
+        "Never",
+        "Only for empty strings",
+        "A hash is a compact lookup aid and can collide."
+      ]
+    ],
+    "practice": [
+      "Spot a repeated pass",
+      [
+        "Add A, B, and A in order. Print Repeated followed by the pass only when add returns false.",
+        "Print the distinct count at the end."
+      ],
+      "Only the third scan prints Repeated A. The final set size is 2."
+    ],
+    "source": [
+      "Java SE 25 API",
+      "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/module-summary.html"
+    ]
+  },
+  {
+    "id": "core-java-maps",
+    "title": "Maps and key-value lookup",
+    "example": "A school cupboard has a label for each box. Looking up “pens” should give the count in that box.",
+    "what": "A Map associates each key with a value. A key is the label used for lookup. A value is the information found there. A HashMap is a common map that uses hashes to find keys.",
+    "why": "A key lets you ask for a particular count without remembering an item's position. The same key can be updated when its count changes.",
+    "flow": [
+      [
+        "Store",
+        "Put a count under the pens key."
+      ],
+      [
+        "Update",
+        "Put a new value under that same key."
+      ],
+      [
+        "Look up",
+        "Read the current count or supply a fallback for an absent key."
+      ]
+    ],
+    "filename": "Demo.java",
+    "lines": [
+      [
+        "void main() {",
+        "Java starts running the example inside this main method."
+      ],
+      [
+        "    Map<String, Integer> stock = new HashMap<>();",
+        "Make a map from text labels to Integer values, the object form of int."
+      ],
+      [
+        "    stock.put(\"pens\", 4);",
+        "Store four under the key pens."
+      ],
+      [
+        "    stock.put(\"pens\", 7);",
+        "Replace the value for the same key. There is still just one key."
+      ],
+      [
+        "    IO.println(stock.get(\"pens\"));",
+        "Read the updated count."
+      ],
+      [
+        "    IO.println(stock.getOrDefault(\"erasers\", 0));",
+        "Use zero as the fallback because erasers is absent."
+      ],
+      [
+        "}",
+        "End the main method."
+      ]
+    ],
+    "output": "7\n0",
+    "run": "Save the example as Demo.java in a new folder. With the Java Development Kit (JDK) 25 installed, open a terminal in that folder and run java Demo.java.",
+    "mistakes": [
+      [
+        "Expecting put to keep both old and new values for one key",
+        "One key has at most one current mapping. Use a collection as its value to group several items."
+      ],
+      [
+        "Reading an absent key as a primitive int",
+        "A missing get can return null. Check membership or use a suitable fallback to avoid unboxing null."
+      ]
+    ],
+    "interview": [
+      [
+        "Can several keys have the same value?",
+        "Yes. Uniqueness applies to keys."
+      ],
+      [
+        "How can you distinguish an absent key from a key explicitly mapped to null?",
+        "Use containsKey where the map implementation permits null values. get alone returns null for both cases."
+      ],
+      [
+        "Can independent get and put safely count simultaneous updates in a HashMap?",
+        "No. Concurrent updates need coordination. For example, a ConcurrentHashMap can merge a count atomically for a key."
+      ]
+    ],
+    "quiz": [
+      [
+        "Which part is the key in put(\"pens\", 4)?",
+        "pens",
+        "4",
+        "stock.size()",
+        "The first argument is the lookup key."
+      ],
+      [
+        "How many keys exist after both puts?",
+        "1",
+        "2",
+        "7",
+        "Both calls use pens."
+      ],
+      [
+        "What does get(\"pens\") return?",
+        "7",
+        "4",
+        "11",
+        "put replaces the old value."
+      ],
+      [
+        "Does getOrDefault insert erasers here?",
+        "No",
+        "Yes",
+        "Only for zero",
+        "It reads with a fallback without adding a mapping."
+      ],
+      [
+        "Which method tests key membership?",
+        "containsKey",
+        "containsValue",
+        "size",
+        "containsKey answers whether a mapping exists for the key."
+      ]
+    ],
+    "practice": [
+      "Count three book loans",
+      [
+        "Start with an empty map. For each of Math, Art and Math, store the old count plus one using getOrDefault.",
+        "Print the counts by looking up Math and Art explicitly."
+      ],
+      "Math prints 2 and Art prints 1. Reading specific keys avoids assuming a HashMap iteration order."
+    ],
+    "source": [
+      "Java SE 25 API",
+      "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/module-summary.html"
+    ]
+  },
+  {
+    "id": "core-java-generics",
+    "title": "Generics and type parameters",
+    "example": "A shop labels one tray “pens” and another “erasers.” The tray design stays the same while the label sets what belongs inside.",
+    "what": "Generics let a class, interface or method work with a type chosen by its user. A type parameter is a name such as T that stands for this type. Box<String> means a box whose item has type String.",
+    "why": "Java checks uses of a parameterized type while compiling. A caller can read the expected type without a manual cast, a request to treat a value as a chosen type.",
+    "flow": [
+      [
+        "Declare",
+        "Use T for the stored item and the constructor parameter."
+      ],
+      [
+        "Choose",
+        "Supply String as the type for a particular use of Box."
+      ],
+      [
+        "Read",
+        "Java knows the item read through that reference is text."
+      ]
+    ],
+    "filename": "Demo.java",
+    "lines": [
+      [
+        "class Box<T> {",
+        "Define a class with a type parameter named T."
+      ],
+      [
+        "    final T item;",
+        "Keep one item of the chosen type. final means this field can be assigned only once."
+      ],
+      [
+        "    Box(T value) { item = value; }",
+        "Accept and store a value of the same type."
+      ],
+      [
+        "}",
+        "End the generic class."
+      ],
+      [
+        "void main() {",
+        "Java starts running the example inside this main method."
+      ],
+      [
+        "    Box<String> label = new Box<>(\"Tea\");",
+        "Create a box for text. The diamond lets Java infer String on the right."
+      ],
+      [
+        "    IO.println(label.item.length());",
+        "Read the text and count its three basic letters."
+      ],
+      [
+        "}",
+        "End the main method."
+      ]
+    ],
+    "output": "3",
+    "run": "Save the example as Demo.java in a new folder. With the Java Development Kit (JDK) 25 installed, open a terminal in that folder and run java Demo.java.",
+    "mistakes": [
+      [
+        "Using Box<int>",
+        "Use Box<Integer>. Ordinary generic type arguments must be reference types."
+      ],
+      [
+        "Using a raw Box without a type argument",
+        "That loses useful checks and may produce warnings. Preserve the type argument across method boundaries."
+      ]
+    ],
+    "interview": [
+      [
+        "What does T stand for?",
+        "It is a placeholder for a type. Each use such as Box<String> gives it a particular meaning."
+      ],
+      [
+        "Is List<Integer> a subtype of List<Number>?",
+        "No. If it were, a caller could add a Double through the Number list and spoil the Integer list."
+      ],
+      [
+        "How can a method read numbers from lists of different number subtypes?",
+        "Accept List<? extends Number>. The question mark is an unknown subtype. Reading a Number is safe, but adding an arbitrary Number is not."
+      ]
+    ],
+    "quiz": [
+      [
+        "Which makes a text box?",
+        "Box<String>",
+        "Box<int>",
+        "Box.length",
+        "String is the chosen type argument."
+      ],
+      [
+        "At what stage are most generic type checks made?",
+        "Compilation",
+        "Printing",
+        "Garbage collection",
+        "The compiler checks uses of parameterized types."
+      ],
+      [
+        "Which can replace int as a type argument?",
+        "Integer",
+        "integer",
+        "void",
+        "Integer is a reference type wrapping an int value."
+      ],
+      [
+        "What does the example print?",
+        "3",
+        "Tea",
+        "0",
+        "The stored string has three basic letters."
+      ],
+      [
+        "Which is a type parameter declaration?",
+        "class Box<T>",
+        "new Box<>(\"Tea\")",
+        "label.item",
+        "The class declaration introduces T."
+      ]
+    ],
+    "practice": [
+      "Reuse the box for two kinds of data",
+      [
+        "Create Box<String> holding \"Bus\" and Box<Integer> holding 4.",
+        "Print the word length and the number plus one. Try assigning the number box to the text box variable and read the compiler message."
+      ],
+      "The valid code prints 3 and 5. The attempted cross-type assignment is rejected."
+    ],
+    "source": [
+      "Java SE 25 API",
+      "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/module-summary.html"
+    ]
+  }
+]
