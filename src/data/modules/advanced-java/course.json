@@ -1,0 +1,1001 @@
+[
+  {
+    "id": "advanced-java-lambdas",
+    "title": "Lambda expressions",
+    "example": "A teacher gives a helper one rule for doubling points. The helper can apply that small rule to any score.",
+    "what": "A lambda is a short way to supply behavior where Java expects a functional interface. That is an interface with one abstract method to implement. The arrow separates the inputs from the work.",
+    "why": "You can hand a small operation to another piece of code without writing a whole named class for that operation.",
+    "flow": [
+      [
+        "Choose a target",
+        "IntUnaryOperator describes a rule from one int to one int."
+      ],
+      [
+        "Supply the rule",
+        "The lambda takes n and computes n times two."
+      ],
+      [
+        "Apply",
+        "Call the interface method with a score to get a new score."
+      ]
+    ],
+    "filename": "Demo.java",
+    "lines": [
+      [
+        "void main() {",
+        "Java starts running the example inside this main method."
+      ],
+      [
+        "    IntUnaryOperator doubleScore = n -> n * 2;",
+        "Java can infer that n is an int from the target interface. The expression gives the returned result."
+      ],
+      [
+        "    IO.println(doubleScore.applyAsInt(6));",
+        "Pass six into the stored rule. Print its result, twelve."
+      ],
+      [
+        "}",
+        "End the main method."
+      ]
+    ],
+    "output": "12",
+    "run": "Save this code in Demo.java. Open a terminal in the folder with this file. With JDK 25 installed, run java Demo.java.",
+    "mistakes": [
+      [
+        "Thinking the lambda runs when assigned",
+        "The assignment makes the behavior available. The call with 6 applies it."
+      ],
+      [
+        "Changing a captured local variable",
+        "A local variable used from outside the lambda must be final or effectively final, meaning it is never reassigned after its initial value."
+      ]
+    ],
+    "interview": [
+      [
+        "What does the arrow separate?",
+        "The input parameters on the left and the work to perform on the right."
+      ],
+      [
+        "Can a functional interface contain other methods?",
+        "Yes, for example default or static methods with bodies. Its functional contract still has one abstract method under Java's rules."
+      ],
+      [
+        "Could a lambda that captures a list still change the list?",
+        "Yes, if the list permits changes. The captured local reference must remain effectively final. The object it references can still be mutable."
+      ]
+    ],
+    "quiz": [
+      [
+        "What is the lambda input here?",
+        "n",
+        "doubleScore",
+        "IntUnaryOperator",
+        "n is the parameter on the left."
+      ],
+      [
+        "What is applyAsInt(4)?",
+        "8",
+        "4",
+        "16",
+        "The rule doubles its argument."
+      ],
+      [
+        "When does this example compute 6 times 2?",
+        "When applyAsInt is called",
+        "When the interface class is first named",
+        "When Java finishes main",
+        "The method call executes the rule."
+      ],
+      [
+        "Which target fits the lambda?",
+        "An interface with one abstract int-to-int action",
+        "Any class with many constructors",
+        "Only a String",
+        "Java checks the input and result types against the target."
+      ],
+      [
+        "Can you reassign a captured local int after capture?",
+        "No",
+        "Only when it is zero",
+        "Always",
+        "A captured local must be final or effectively final."
+      ]
+    ],
+    "practice": [
+      "Build a new score rule",
+      [
+        "Create an IntUnaryOperator that adds three bonus points to its argument.",
+        "Call the rule with 0 and 10. Then write a second rule that doubles first and adds three."
+      ],
+      "The bonus rule gives 3 and 13. The second gives 3 and 23 for those same inputs."
+    ],
+    "source": [
+      "Java language and library guides",
+      "https://dev.java/learn/"
+    ],
+    "legacy": "Lambdas became a Java language feature in Java 8. Older code may use an anonymous class, a class defined at the point where its object is made."
+  },
+  {
+    "id": "advanced-java-streams",
+    "title": "Stream pipelines",
+    "example": "At a fruit stand, a worker keeps the large apples and counts only those. The apples pass through a series of steps.",
+    "what": "A stream lets values pass through a pipeline, a chain of operations. An intermediate operation such as filter describes work. A terminal operation such as count asks for a result. A stream is consumed once.",
+    "why": "You can show which values you want and what result you need without managing a loop counter. The source list stays available for other work.",
+    "flow": [
+      [
+        "Source",
+        "Start a stream of three scores."
+      ],
+      [
+        "Filter",
+        "Keep scores of at least five."
+      ],
+      [
+        "Count",
+        "Finish the pipeline and count the scores that passed."
+      ]
+    ],
+    "filename": "Demo.java",
+    "lines": [
+      [
+        "void main() {",
+        "Java starts running the example inside this main method."
+      ],
+      [
+        "    List<Integer> scores = List.of(4, 5, 9);",
+        "Make an unmodifiable list with three whole-number objects."
+      ],
+      [
+        "    long passed = scores.stream()",
+        "Start a stream over the list. The count result will be a long, a wide whole-number type."
+      ],
+      [
+        "            .filter(score -> score >= 5)",
+        "Describe a test for each score. Only five and nine pass."
+      ],
+      [
+        "            .count();",
+        "Request the count. This terminal operation produces the result."
+      ],
+      [
+        "    IO.println(passed);",
+        "Show how many scores passed."
+      ],
+      [
+        "}",
+        "End the main method."
+      ]
+    ],
+    "output": "2",
+    "run": "Save this code in Demo.java. Open a terminal in the folder with this file. With JDK 25 installed, run java Demo.java.",
+    "mistakes": [
+      [
+        "Reusing the same consumed stream",
+        "To run a new pipeline over the list, call scores.stream() again."
+      ],
+      [
+        "Expecting filter to remove values from the list",
+        "filter affects the values flowing through that pipeline. The source list still contains all three scores."
+      ]
+    ],
+    "interview": [
+      [
+        "What is a terminal operation?",
+        "It consumes a stream to produce a result or a final effect. count is one example."
+      ],
+      [
+        "How does map differ from filter?",
+        "map transforms each input into an output. filter can keep or drop an input based on a test."
+      ],
+      [
+        "Why avoid modifying shared state inside stream operations?",
+        "The pipeline may run lazily, skip unnecessary work, or run in parallel. Side effects can be surprising. Prefer collecting or reducing values into the result."
+      ]
+    ],
+    "quiz": [
+      [
+        "How many source scores are there?",
+        "3",
+        "2",
+        "1",
+        "The list contains 4, 5 and 9."
+      ],
+      [
+        "Which scores pass?",
+        "5 and 9",
+        "Only 9",
+        "4 and 5",
+        "The test includes five."
+      ],
+      [
+        "Which operation requests the result?",
+        "count",
+        "filter",
+        "List.of",
+        "count is the terminal operation."
+      ],
+      [
+        "What is the source list size afterward?",
+        "3",
+        "2",
+        "0",
+        "Filtering did not change the list."
+      ],
+      [
+        "What should you do for a second pass?",
+        "Create another stream from scores",
+        "Call count again on the same consumed stream",
+        "Delete the list",
+        "A stream cannot be reused after a terminal operation."
+      ]
+    ],
+    "practice": [
+      "Add the passing scores",
+      [
+        "Filter List.of(2, 5, 8, 1) to keep scores of at least 5.",
+        "After filter, use mapToInt(n -> n).sum() to convert the numbers into an int stream and add them. Try an empty list of Integer too."
+      ],
+      "The first sum is 13. Summing an empty int stream gives 0."
+    ],
+    "source": [
+      "Java language and library guides",
+      "https://dev.java/learn/"
+    ]
+  },
+  {
+    "id": "advanced-java-threads",
+    "title": "Threads and joining work",
+    "example": "A cook prepares soup while a helper sets the table. Before calling everyone to eat, the cook checks that the helper is finished.",
+    "what": "A thread is one path of running instructions in a program. Starting another thread allows work to make progress independently. The operating system and Java choose when each gets a turn.",
+    "why": "A task can wait for one thing while another task does useful work. Having two threads does not guarantee they run at exactly the same time.",
+    "flow": [
+      [
+        "Start",
+        "Give a new platform thread a task and start it."
+      ],
+      [
+        "Wait",
+        "The main thread joins the helper, waiting for it to finish."
+      ],
+      [
+        "Continue",
+        "Only after the join returns does main print its message."
+      ]
+    ],
+    "filename": "Demo.java",
+    "lines": [
+      [
+        "void main() throws InterruptedException {",
+        "Start here. While waiting for another thread, main can receive an interruption signal."
+      ],
+      [
+        "    Thread helper = Thread.ofPlatform().start(() -> IO.println(\"Table ready\"));",
+        "Start a thread backed by an operating-system thread. The lambda describes the helper's task."
+      ],
+      [
+        "    helper.join();",
+        "Wait until the helper has terminated. This wait can be interrupted."
+      ],
+      [
+        "    IO.println(\"Serve soup\");",
+        "Continue only after Table ready has been printed."
+      ],
+      [
+        "}",
+        "End the main method."
+      ]
+    ],
+    "output": "Table ready\nServe soup",
+    "run": "Save this code in Demo.java. Open a terminal in the folder with this file. With JDK 25 installed, run java Demo.java.",
+    "mistakes": [
+      [
+        "Calling run directly to start a platform thread",
+        "For a normal Thread with a task, calling run directly executes that method on the calling thread. Use start to schedule separate execution."
+      ],
+      [
+        "Depending on relative speed for correctness",
+        "A fast machine can still choose a different order. Use join when a later step depends on completion."
+      ]
+    ],
+    "interview": [
+      [
+        "Why join the helper?",
+        "The final message depends on its work having finished."
+      ],
+      [
+        "What is the difference between concurrency and parallelism?",
+        "Concurrent tasks can make progress over the same period. Parallel work actually runs at the same instant on different processing resources."
+      ],
+      [
+        "Does join make all simultaneous changes to shared data safe?",
+        "No. A successful join makes the finished thread's actions visible afterward. Threads that update shared state at the same time still need coordination."
+      ]
+    ],
+    "quiz": [
+      [
+        "Which thread prints Table ready?",
+        "The helper",
+        "Always main",
+        "The garbage collector",
+        "The helper's task contains that print."
+      ],
+      [
+        "Which call waits for the helper?",
+        "join",
+        "start",
+        "println",
+        "join waits for termination."
+      ],
+      [
+        "Could Serve soup print first if join were removed?",
+        "Yes",
+        "Never",
+        "Only if Java fails to compile",
+        "Scheduling order is not guaranteed."
+      ],
+      [
+        "Does calling start twice on one Thread restart it?",
+        "No",
+        "Yes",
+        "Only after join",
+        "Each Thread can be started at most once."
+      ],
+      [
+        "What can interrupt the wait in join?",
+        "An interruption signal to the waiting thread",
+        "Only a syntax error",
+        "A larger CPU cache",
+        "join can throw InterruptedException."
+      ]
+    ],
+    "practice": [
+      "Finish two jobs before lunch",
+      [
+        "Start two helpers. One prints Cups and the other prints Plates. Join both before printing Lunch.",
+        "Run it several times. Write down which ordering is guaranteed."
+      ],
+      "Lunch must be last. Cups and Plates may appear in either order because the helpers are independent."
+    ],
+    "source": [
+      "Java language and library guides",
+      "https://dev.java/learn/"
+    ]
+  },
+  {
+    "id": "advanced-java-synchronization",
+    "title": "Shared state and synchronization",
+    "example": "Two cashiers read the last ticket number at the same time. If each writes back the same next number, one sale is lost.",
+    "what": "Shared state is data used by more than one thread. A race is a result that depends on how their steps overlap. A synchronized instance method uses its object's lock so only one thread at a time can execute sections guarded by that same lock.",
+    "why": "Adding one sounds like one action but includes reading, adding, and writing. Protecting the whole change prevents lost increments.",
+    "flow": [
+      [
+        "Share",
+        "Both workers refer to one Counter."
+      ],
+      [
+        "Lock",
+        "Each increment holds that counter's lock for its read and write."
+      ],
+      [
+        "Finish",
+        "Join both workers before reading the final value."
+      ]
+    ],
+    "filename": "Demo.java",
+    "lines": [
+      [
+        "class Counter {",
+        "Define a holder for the shared count."
+      ],
+      [
+        "    int value;",
+        "The count begins at zero."
+      ],
+      [
+        "    synchronized void add() { value++; }",
+        "Acquire this counter's lock, increase the value and release the lock when the method exits."
+      ],
+      [
+        "}",
+        "End Counter."
+      ],
+      [
+        "void main() throws InterruptedException {",
+        "Start here. While waiting for another thread, main can receive an interruption signal."
+      ],
+      [
+        "    Counter counter = new Counter();",
+        "Both threads will use this same object."
+      ],
+      [
+        "    Thread a = Thread.ofPlatform().start(counter::add);",
+        "Start the first worker. The double colon passes counter's add action as a task."
+      ],
+      [
+        "    Thread b = Thread.ofPlatform().start(counter::add);",
+        "Start the other worker on the same action."
+      ],
+      [
+        "    a.join();",
+        "Wait for the first worker's updates to finish and become visible here."
+      ],
+      [
+        "    b.join();",
+        "Wait for the second worker as well."
+      ],
+      [
+        "    IO.println(counter.value);",
+        "Both updates completed, so the final count is two."
+      ],
+      [
+        "}",
+        "End the main method."
+      ]
+    ],
+    "output": "2",
+    "run": "Save this code in Demo.java. Open a terminal in the folder with this file. With JDK 25 installed, run java Demo.java.",
+    "mistakes": [
+      [
+        "Locking different objects for the same shared change",
+        "All participating writers must use a common coordination rule. Different locks do not exclude each other."
+      ],
+      [
+        "Assuming volatile makes value++ atomic",
+        "volatile gives visibility guarantees, but the read-modify-write sequence still needs a lock or an atomic increment operation."
+      ]
+    ],
+    "interview": [
+      [
+        "What is a lost update?",
+        "Two workers read the same old count and each stores the same next count. One increment vanishes."
+      ],
+      [
+        "Why is the final read safe here even though it is outside add?",
+        "Both joins completed before the read. No worker remains that can change the field, and their actions are visible to main."
+      ],
+      [
+        "Can synchronized methods create a deadlock?",
+        "Yes, when threads hold different locks and wait in a cycle for each other's locks. A consistent lock order can prevent that pattern."
+      ]
+    ],
+    "quiz": [
+      [
+        "How many Counter objects are shared?",
+        "1",
+        "2",
+        "3",
+        "Both method references use counter."
+      ],
+      [
+        "Which object supplies the lock for add?",
+        "The receiver Counter",
+        "A new object for every call",
+        "The int value",
+        "An instance synchronized method locks its receiver."
+      ],
+      [
+        "How many increments finish?",
+        "2",
+        "1",
+        "An unknown number even with both joins",
+        "Each worker calls add once and both finish."
+      ],
+      [
+        "Does volatile alone make ++ atomic?",
+        "No",
+        "Yes",
+        "Only for small numbers",
+        "Increment still has separate steps."
+      ],
+      [
+        "Which rule helps avoid lock-order deadlock?",
+        "Take shared locks in a consistent order",
+        "Add more threads",
+        "Sleep between all changes",
+        "A consistent order prevents circular lock dependencies."
+      ]
+    ],
+    "practice": [
+      "Count more sales",
+      [
+        "Give each of the two workers a loop that calls add 100 times. Keep both joins.",
+        "Predict the count. Explain why removing synchronization may fail even if a few runs still pass."
+      ],
+      "With locking, 200 increments survive. Without it, overlapping read-modify-write steps may lose updates."
+    ],
+    "source": [
+      "Java language and library guides",
+      "https://dev.java/learn/"
+    ]
+  },
+  {
+    "id": "advanced-java-virtual-threads",
+    "title": "Virtual threads",
+    "example": "A restaurant has many orders waiting for ovens. A small group of cooks can switch to another order while an oven is busy.",
+    "what": "A virtual thread is a lightweight Java thread scheduled by the Java runtime. It runs on a carrier, a platform thread that supplies actual execution time. Many waiting virtual threads can share fewer carriers.",
+    "why": "An application with many independent tasks that spend time waiting, such as network requests, can often serve more of them. More virtual threads do not create more CPU cores.",
+    "flow": [
+      [
+        "Create",
+        "Start a virtual thread for one task."
+      ],
+      [
+        "Schedule",
+        "Java arranges for its instructions to run on a carrier."
+      ],
+      [
+        "Join",
+        "Wait for its result before main finishes."
+      ]
+    ],
+    "filename": "Demo.java",
+    "lines": [
+      [
+        "void main() throws InterruptedException {",
+        "Start here. While waiting for another thread, main can receive an interruption signal."
+      ],
+      [
+        "    Thread worker = Thread.startVirtualThread(() -> {",
+        "Start a virtual thread and supply its work as a lambda."
+      ],
+      [
+        "        IO.println(Thread.currentThread().isVirtual());",
+        "Inspect the thread executing this task. The call returns true here."
+      ],
+      [
+        "    });",
+        "End the task and keep the Thread reference in worker."
+      ],
+      [
+        "    worker.join();",
+        "Keep main alive until the virtual thread has completed."
+      ],
+      [
+        "}",
+        "End the main method."
+      ]
+    ],
+    "output": "true",
+    "run": "Save this code in Demo.java. Open a terminal in the folder with this file. With JDK 25 installed, run java Demo.java.",
+    "mistakes": [
+      [
+        "Pooling virtual threads just to reduce creation",
+        "Use one virtual thread per suitable task. Limit access to scarce resources such as database connections separately."
+      ],
+      [
+        "Expecting faster arithmetic from more threads",
+        "A CPU-bound calculation still needs processor time. Extra runnable work alone cannot increase the number of cores."
+      ]
+    ],
+    "interview": [
+      [
+        "Who schedules virtual threads onto carrier threads?",
+        "The Java runtime manages that scheduling."
+      ],
+      [
+        "Why join in a tiny demo?",
+        "Virtual threads are daemon threads. The program can exit when no non-daemon threads remain, so wait for the task you need."
+      ],
+      [
+        "A database supports 20 simultaneous calls. Can you start 10,000 requests on virtual threads?",
+        "You can represent many waiting requests, but still limit simultaneous database use. A connection pool or a semaphore can protect that resource."
+      ]
+    ],
+    "quiz": [
+      [
+        "What does isVirtual return in this example?",
+        "true",
+        "false",
+        "A carrier ID",
+        "The task was started as a virtual thread."
+      ],
+      [
+        "Which workload usually benefits most?",
+        "Many independent tasks waiting for I/O",
+        "One long multiplication on one core",
+        "A program with no tasks",
+        "Waiting tasks can let carriers run other work."
+      ],
+      [
+        "What is a carrier?",
+        "A platform thread running virtual thread code",
+        "A database connection",
+        "An individual CPU instruction",
+        "A carrier supplies execution time."
+      ],
+      [
+        "May the JVM exit while only virtual threads remain?",
+        "Yes",
+        "Never",
+        "Only if they print nothing",
+        "Virtual threads are daemon threads."
+      ],
+      [
+        "What still needs a separate limit?",
+        "Scarce database connections",
+        "The length of a variable name",
+        "The number of source files",
+        "Lightweight threads do not increase downstream capacity."
+      ]
+    ],
+    "practice": [
+      "Compare worker types",
+      [
+        "Run a platform worker and a virtual worker. In each, print currentThread().isVirtual().",
+        "Join the first before starting the second so that the order is fixed."
+      ],
+      "The platform worker prints false. The virtual worker prints true."
+    ],
+    "source": [
+      "Java language and library guides",
+      "https://dev.java/learn/"
+    ],
+    "legacy": "Virtual threads became a final feature in Java 21. In Java 24, most pinning due to synchronized blocks was removed. Older Java 21 interview advice on that point needs a version label."
+  }
+,
+  {
+    "id": "advanced-java-jvm",
+    "title": "The Java Virtual Machine and bytecode",
+    "example": "A teacher writes one set of assembly instructions. Helpers in different rooms use the same instructions even if their tools look different.",
+    "what": "The Java Virtual Machine, or JVM, is the engine that runs Java bytecode. Bytecode is the instruction format stored in class files. A Java compiler checks source and translates it into class files that a compatible JVM can load.",
+    "why": "The same class file can run on different supported systems when the JVM version, libraries and other requirements match. Each system has its own JVM implementation.",
+    "flow": [
+      [
+        "Compile",
+        "javac turns source into class files."
+      ],
+      [
+        "Load",
+        "The JVM loads the needed classes and checks bytecode safety rules."
+      ],
+      [
+        "Execute",
+        "The JVM runs instructions. An implementation may translate frequently used code into machine instructions."
+      ]
+    ],
+    "filename": "Demo.java",
+    "lines": [
+      [
+        "void main() {",
+        "Java starts running the example inside this main method."
+      ],
+      [
+        "    int boxes = 3;",
+        "The source gives a local variable the value three."
+      ],
+      [
+        "    IO.println(boxes * 2);",
+        "The compiled instructions read the value, multiply it by two and call the printing method."
+      ],
+      [
+        "}",
+        "End the main method."
+      ]
+    ],
+    "output": "6",
+    "run": "Save this code in Demo.java. Open a terminal in the folder with this file. With JDK 25 installed, run java Demo.java.",
+    "mistakes": [
+      [
+        "Trying to run a newer class file on a much older JVM",
+        "Use a runtime that understands its class-file version. When appropriate, compile code and APIs for a supported target with javac --release."
+      ],
+      [
+        "Confusing the JDK with the JVM",
+        "The JDK includes development tools such as javac as well as a runtime. The JVM provides execution of class-file instructions."
+      ]
+    ],
+    "interview": [
+      [
+        "What normally goes into a .class file?",
+        "Compiled class information including bytecode for methods that have Java implementations."
+      ],
+      [
+        "Does java Demo.java skip compilation?",
+        "No. Source-file launch compiles the source for the run. You can also run javac Demo.java and then java Demo."
+      ],
+      [
+        "Will the same bytecode always behave identically on every computer?",
+        "It must follow Java's rules, but programs can observe different files, clocks, native libraries or scheduling. The environment still matters."
+      ]
+    ],
+    "quiz": [
+      [
+        "Which tool compiles source?",
+        "javac",
+        "javap alone",
+        "The text editor",
+        "javac is the Java compiler."
+      ],
+      [
+        "Which file holds bytecode after a normal compilation?",
+        "Demo.class",
+        "Demo.java",
+        "Demo.txt",
+        "The class file is the compiler output."
+      ],
+      [
+        "Which command inspects method bytecode?",
+        "javap -c Demo",
+        "java -c Demo",
+        "javac -run Demo",
+        "javap can print disassembled instructions."
+      ],
+      [
+        "What does three times two print?",
+        "6",
+        "32",
+        "5",
+        "Both operands are whole numbers."
+      ],
+      [
+        "Which engine executes the class file?",
+        "JVM",
+        "The Git client",
+        "The source editor",
+        "The JVM supplies the execution environment."
+      ]
+    ],
+    "practice": [
+      "Inspect the compiled bill",
+      [
+        "Save the example as Demo.java. Run javac Demo.java, java Demo, and javap -c Demo in that folder.",
+        "Look in the main method for the invocation of the print helper. Identify the calculation leading up to it."
+      ],
+      "java Demo prints 6. javap shows a method call for printing and bytecode for loading and multiplying numbers. Exact instruction positions can differ."
+    ],
+    "source": [
+      "The Java Virtual Machine Specification, run-time data areas",
+      "https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-2.html"
+    ]
+  },
+  {
+    "id": "advanced-java-memory",
+    "title": "Stack frames, heap and references",
+    "example": "A librarian keeps a small work slip for each call she is handling. The books themselves live on shared shelves. Two slips can name the same book.",
+    "what": "Each running thread has a JVM stack. A method call uses a frame, which holds items such as local variables and intermediate values. The heap is the JVM area for objects and arrays. A reference is a value that lets code reach an object.",
+    "why": "Understanding references explains why two names can see one changed object. It also helps distinguish too many nested calls from keeping too many objects alive.",
+    "flow": [
+      [
+        "Allocate",
+        "Create one array object on the heap."
+      ],
+      [
+        "Share",
+        "Copy its reference into a second local variable."
+      ],
+      [
+        "Change",
+        "Write through one reference and read through the other."
+      ]
+    ],
+    "filename": "Demo.java",
+    "lines": [
+      [
+        "void main() {",
+        "Java starts running the example inside this main method."
+      ],
+      [
+        "    int[] first = {3};",
+        "Create a one-element array of whole numbers and store its reference in a local variable."
+      ],
+      [
+        "    int[] other = first;",
+        "Copy the reference. Both variables refer to the same array."
+      ],
+      [
+        "    other[0] = 8;",
+        "Set the array's first element to eight."
+      ],
+      [
+        "    IO.println(first[0]);",
+        "Read the changed element through the original reference."
+      ],
+      [
+        "}",
+        "End the main method."
+      ]
+    ],
+    "output": "8",
+    "run": "Save this code in Demo.java. Open a terminal in the folder with this file. With JDK 25 installed, run java Demo.java.",
+    "mistakes": [
+      [
+        "Saying every variable is on the stack",
+        "Local variables belong to call frames in the JVM model, but object fields and array elements are part of objects. Physical layouts can also be optimized."
+      ],
+      [
+        "Confusing reference assignment with copying an array",
+        "Use an explicit copy such as first.clone() for an independent primitive array."
+      ]
+    ],
+    "interview": [
+      [
+        "What is a stack frame?",
+        "A method call's work area in the JVM model. It is removed when that invocation completes."
+      ],
+      [
+        "Does returning from a method always free every object it created?",
+        "No. A returned reference or another reachable reference can keep an object alive after that frame is gone."
+      ],
+      [
+        "How do a StackOverflowError and a heap exhaustion differ?",
+        "Deep nested calls can exhaust the allowed stack. A heap allocation can fail when space cannot be made available. The remedies start with different evidence."
+      ]
+    ],
+    "quiz": [
+      [
+        "How many arrays are created here?",
+        "1",
+        "2",
+        "8",
+        "The second assignment copies a reference."
+      ],
+      [
+        "What prints through first?",
+        "8",
+        "3",
+        "0",
+        "Both references reach the changed array."
+      ],
+      [
+        "Which area is shared by threads in the JVM model?",
+        "The heap",
+        "Each thread's entire stack",
+        "The current local-variable array",
+        "Objects can be reached by more than one thread."
+      ],
+      [
+        "What is created for a new method invocation?",
+        "A frame",
+        "A brand new JVM",
+        "A copy of all reachable objects",
+        "The invocation needs its own local work area."
+      ],
+      [
+        "Which gives an independent copy of this int array?",
+        "first.clone()",
+        "other = first",
+        "int[] another = other",
+        "Cloning a primitive array creates a new array with copied values."
+      ]
+    ],
+    "practice": [
+      "Compare sharing with copying",
+      [
+        "Run the example once. Then change int[] other = first to int[] other = first.clone().",
+        "Before running again, draw the variables and arrows to each array."
+      ],
+      "The original prints 8. With clone it prints 3, because only the second array changed."
+    ],
+    "source": [
+      "The Java Virtual Machine Specification, run-time data areas",
+      "https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-2.html"
+    ]
+  },
+  {
+    "id": "advanced-java-gc",
+    "title": "Garbage collection and reachability",
+    "example": "At school, a borrowed book stays on the desk while anyone still needs it. Only when no active reader can reach it can its place be reused.",
+    "what": "Garbage collection, or GC, is the JVM's automatic recovery of heap space from objects the program can no longer reach. A collector starts from roots such as live references in active code, then follows references to other objects.",
+    "why": "You can create ordinary Java objects without manually freeing each one. You still need to avoid keeping unused objects reachable and to close resources such as files.",
+    "flow": [
+      [
+        "Create",
+        "Make a list and keep two references to the same object."
+      ],
+      [
+        "Drop one reference",
+        "Assign null, meaning no object, to one variable."
+      ],
+      [
+        "Check reachability",
+        "The other reference still reaches the list, so its data can still be used."
+      ]
+    ],
+    "filename": "Demo.java",
+    "lines": [
+      [
+        "void main() {",
+        "Java starts running the example inside this main method."
+      ],
+      [
+        "    List<String> orders = new ArrayList<>();",
+        "Make a fresh changeable list."
+      ],
+      [
+        "    orders.add(\"Tea\");",
+        "Keep Tea as an element in the list."
+      ],
+      [
+        "    List<String> active = orders;",
+        "Keep a second reference to that same list."
+      ],
+      [
+        "    orders = null;",
+        "Drop only the first reference. This statement does not delete the list."
+      ],
+      [
+        "    IO.println(active.get(0));",
+        "The list is still reachable here, and the first element is Tea."
+      ],
+      [
+        "}",
+        "End the main method."
+      ]
+    ],
+    "output": "Tea",
+    "run": "Save this code in Demo.java. Open a terminal in the folder with this file. With JDK 25 installed, run java Demo.java.",
+    "mistakes": [
+      [
+        "Expecting null assignment to free memory immediately",
+        "Other references may remain. Even unreachable objects need not be reclaimed at that instant."
+      ],
+      [
+        "Relying on GC to close files or network connections promptly",
+        "Use explicit lifetime management such as try-with-resources. GC manages heap memory on its own schedule."
+      ]
+    ],
+    "interview": [
+      [
+        "What makes an ordinary object eligible for reclamation?",
+        "It is no longer reachable through the program's live references, subject to the JVM's special reference rules."
+      ],
+      [
+        "Can two objects referring only to each other be collected?",
+        "Yes. If neither is reachable from any live root, their cycle alone does not keep them alive."
+      ],
+      [
+        "How can a Java program leak memory with a collector?",
+        "A collection or cache can retain objects the application no longer needs. A heap analysis can reveal a path from a live root that still holds them."
+      ]
+    ],
+    "quiz": [
+      [
+        "After orders becomes null, what still reaches the list?",
+        "active",
+        "The null value",
+        "Nothing",
+        "active copied the earlier reference."
+      ],
+      [
+        "What does this program print?",
+        "Tea",
+        "null",
+        "An empty line",
+        "The list still has its first element."
+      ],
+      [
+        "Does calling System.gc guarantee immediate reclamation?",
+        "No",
+        "Yes, for every unreachable object",
+        "Only for lists",
+        "It requests a collection effort without a precise timing guarantee."
+      ],
+      [
+        "What can keep an unused object alive?",
+        "A reachable cache entry",
+        "The object's old variable name in a source comment",
+        "A missing print statement",
+        "The cache still references the object."
+      ],
+      [
+        "Which resource needs prompt closing when finished?",
+        "An open file handle",
+        "An ordinary int local",
+        "A comparison result",
+        "File handles are external resources with their own lifetime."
+      ]
+    ],
+    "practice": [
+      "Trace a retained shopping list",
+      [
+        "Run the example. Replace orders = null with orders.clear() and keep the final get(0). Predict what changes.",
+        "Change the final print to active.size() and run again."
+      ],
+      "clear empties the shared list. Reading element zero then fails because it no longer exists. Printing size gives 0. Dropping a reference and emptying its object do different jobs."
+    ],
+    "source": [
+      "The Java Virtual Machine Specification, run-time data areas",
+      "https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-2.html"
+    ]
+  }
+]
